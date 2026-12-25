@@ -18,6 +18,7 @@ export const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 export const engine = kernel(from64(binary))
 export { X, book, defaults, calculate, colors, danger }
 export const language = createContext(false)
+export const spotlight = createContext([-1, () => {}])
 export const useT = () => (useContext(language) ? (cn, en) => en : (cn, en) => cn)
 export const who = (t) => [
   t('主资金池', 'Treasury'),
@@ -146,17 +147,25 @@ export function download(name, data, type = 'application/json') {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 3000)
 }
-export async function downloadReceipt(row) {
-  if (row.xdr) return download('Orbit-' + row.hash.slice(0, 10) + '.json', row)
-  const stream = new Blob([from64(receipts)])
-    .stream()
-    .pipeThrough(new DecompressionStream('deflate-raw'))
-  const archive = await new Response(stream).json()
+let archive
+export async function getReceipt(row) {
+  if (row.xdr) return row.xdr
+  if (!archive) {
+    const stream = new Blob([from64(receipts)])
+      .stream()
+      .pipeThrough(new DecompressionStream('deflate-raw'))
+    archive = await new Response(stream).json()
+  }
+  return archive[row.hash]
+}
+export async function downloadReceipt(row, deployment = book) {
+  const { xdr, ...transaction } = row
   download('Orbit-' + row.hash.slice(0, 10) + '.json', {
     network: book.network,
-    contract: book.contract,
-    transaction: row,
-    xdr: archive[row.hash],
+    contract: deployment.contract,
+    accounts: deployment.accounts,
+    transaction,
+    xdr: await getReceipt(row),
   })
 }
 export function CopyBtn({ value }) {
@@ -189,12 +198,21 @@ export function Ext({ href, children, className = '' }) {
     </a>
   )
 }
-export function Actor({ id, detail, amount, onClick, active = false }) {
+export function Actor({ id, detail, amount, onClick }) {
+  const [over, hover] = useContext(spotlight)
   const t = useT(),
     Icon = roleIcons[id],
     Tag = onClick ? 'button' : 'div'
   return (
-    <Tag className={'actor' + (active ? ' hot' : '')} style={{ '--role': colors[id] }} onClick={onClick}>
+    <Tag
+      className={'actor' + (over === id ? ' hot' : '')}
+      style={{ '--role': colors[id] }}
+      onClick={onClick}
+      onPointerEnter={() => hover(id)}
+      onPointerLeave={() => hover(-1)}
+      onFocus={() => hover(id)}
+      onBlur={() => hover(-1)}
+    >
       <span className="avatar">
         <Icon size={17} />
       </span>

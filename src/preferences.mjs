@@ -46,8 +46,7 @@ export function landing(search) {
   const scenario = Math.max(0, cases.indexOf(q.get('case')))
   const period = Number(q.get('period'))
   const max = [6, 6, 1, 2][scenario]
-  const step = Number.isInteger(period) && period > 0 && period <= max
-    ? period + 2
-    : [3, 3, 4, 4][scenario]
+  const step =
+    Number.isInteger(period) && period > 0 && period <= max ? period + 2 : [3, 3, 4, 4][scenario]
   return { view, scenario, step, watch: q.get('watch') === '1' }
 }

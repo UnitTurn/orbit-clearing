@@ -31,6 +31,7 @@ import {
 } from 'lucide-react'
 import {
   language,
+  spotlight,
   book,
   X,
   colors,
@@ -489,9 +490,10 @@ function App({ en, change }) {
   const [pos, setPos] = useState(entry.step),
     [playing, play] = useState(false),
     [pace, speed] = useState(1),
-    [dialog, popup] = useState(entry.watch ? {name: 'film'} : null),
+    [dialog, popup] = useState(entry.watch ? { name: 'film' } : null),
     [expanded, expand] = useState(false)
   const [session, update] = useState({})
+  const focus = useState(-1)
   const live = useMemo(() => liveRecord(session.output), [session.output])
   const record = which === 5 ? live : which === 4 ? null : book.rounds[which],
     cfg = record?.terms || custom.cfg
@@ -507,6 +509,7 @@ function App({ en, change }) {
     popup(null)
   }
   function open(d) {
+    focus[1](-1)
     play(false)
     popup(d)
   }
@@ -515,7 +518,11 @@ function App({ en, change }) {
     if (new URLSearchParams(location.search).has('watch')) {
       const url = new URL(location.href)
       url.searchParams.delete('watch')
-      try { window.history.replaceState(null, '', url) } catch { /* File URL. */ }
+      try {
+        window.history.replaceState(null, '', url)
+      } catch {
+        /* File URL. */
+      }
     }
   }
   function start(i) {
@@ -609,7 +616,11 @@ function App({ en, change }) {
               <i className="dot" />
               {record || page === 3 ? 'Stellar Testnet' : t('离线实验', 'Local demo')}
             </button>
-            <button className="lang" onClick={change} aria-label={en ? '切换到中文' : 'Switch to English'}>
+            <button
+              className="lang"
+              onClick={change}
+              aria-label={en ? '切换到中文' : 'Switch to English'}
+            >
               {en ? '中文' : 'EN'}
             </button>
           </div>
@@ -634,9 +645,14 @@ function App({ en, change }) {
                 {record ? t('链上回放', 'On-chain replay') : t('本地样例', 'Local run')} · {cfg.days}
                 {t(' 天一期', 'd periods')}
               </span>
-              <button className="watch" onClick={() => open({name:'film', play:true})} aria-label={t('观看演示视频', 'Watch demo')}>
+              <button
+                className="watch"
+                onClick={() => open({ name: 'film', play: true })}
+                aria-label={t('观看演示视频', 'Watch demo')}
+              >
                 <Play size={13} fill="currentColor" />
-                <span>{t('演示视频', 'Watch demo')}</span><b>1:36</b>
+                <span>{t('演示视频', 'Watch demo')}</span>
+                <b>1:36</b>
               </button>
               <button className="tune" aria-label={t('自定义实验', 'New simulation')} onClick={lab}>
                 <FlaskConical size={16} />
@@ -647,21 +663,23 @@ function App({ en, change }) {
         )}
         {page === 0 && (
           <>
-            <div className="workspace">
-              <Metric {...{ step, round, cfg, go, commitment, record }} show={() => detail(idx)} />
-              <Globe
-                step={step}
-                onPick={(i) => detail(idx, i)}
-                expanded={expanded}
-                toggle={() => expand(!expanded)}
-              />
-              <Breakdown
-                {...{ step, round, cfg }}
-                open={(i) => detail(idx, i)}
-                inspect={() => open({ name: 'rules' })}
-                showLab={lab}
-              />
-            </div>
+            <spotlight.Provider value={focus}>
+              <div className="workspace" onPointerLeave={() => focus[1](-1)}>
+                <Metric {...{ step, round, cfg, go, commitment, record }} show={() => detail(idx)} />
+                <Globe
+                  step={step}
+                  onPick={(i) => detail(idx, i)}
+                  expanded={expanded}
+                  toggle={() => expand(!expanded)}
+                />
+                <Breakdown
+                  {...{ step, round, cfg }}
+                  open={(i) => detail(idx, i)}
+                  inspect={() => open({ name: 'rules' })}
+                  showLab={lab}
+                />
+              </div>
+            </spotlight.Provider>
             <Timing
               {...{ step, idx, round, go, playing, pace, speed, record }}
               toggle={() => (end ? go(0, true) : play(!playing))}
@@ -671,7 +689,7 @@ function App({ en, change }) {
         )}
         {page === 1 && <Ledger {...{ round, cfg, record, go, commitment }} show={(i) => detail(i)} />}
         {page === 2 && <Screen lab={lab} />}
-        {page === 3 && <Evidence start={start} initial={which<4 ? which : 0} />}
+        {page === 3 && <Evidence start={start} initial={which < 4 ? which : 0} />}
         <footer className="fineprint">
           <span>
             {t(
@@ -687,8 +705,13 @@ function App({ en, change }) {
                 ? t('本次测试网回执', 'New Testnet receipts')
                 : t('新建测试网演示', 'Run on Testnet')}
           </button>
-          <a className="source-link" href="https://github.com/UnitTurn/orbit-clearing" target="_blank" rel="noreferrer">
-            <CodeXml size={14}/> GitHub
+          <a
+            className="source-link"
+            href="https://github.com/UnitTurn/orbit-clearing"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <CodeXml size={14} /> GitHub
           </a>
           <button onClick={() => open({ name: 'rules' })}>
             {t('规则与风险', 'Rules & risk')}
@@ -697,16 +720,18 @@ function App({ en, change }) {
         </footer>
       </div>
       {dialog?.name === 'lab' && <Lab initial={cfg} exit={exit} accept={accept} />}
-      {dialog?.name === 'film' && <Walkthrough
-        exit={exit}
-        playOnOpen={dialog.play}
-        jump={(view,scenario,step)=>{
-          exit()
-          choose(scenario)
-          setPos(step)
-          showPage(view)
-        }}
-      />}
+      {dialog?.name === 'film' && (
+        <Walkthrough
+          exit={exit}
+          playOnOpen={dialog.play}
+          jump={(view, scenario, step) => {
+            exit()
+            choose(scenario)
+            setPos(step)
+            showPage(view)
+          }}
+        />
+      )}
       {dialog?.name === 'live' && (
         <LiveDialog
           session={session}
@@ -738,10 +763,13 @@ function Root() {
   }, [en])
   return (
     <language.Provider value={en}>
-      <App en={en} change={() => {
-        rememberLanguage(en ? 'zh' : 'en')
-        set(!en)
-      }} />
+      <App
+        en={en}
+        change={() => {
+          rememberLanguage(en ? 'zh' : 'en')
+          set(!en)
+        }}
+      />
     </language.Provider>
   )
 }

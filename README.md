@@ -2,7 +2,7 @@
 
 **[Open live demo](https://unitturn.github.io/orbit-clearing/?lang=en)**　·　[Watch the 96-second walkthrough](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)　·　[中文演示](https://unitturn.github.io/orbit-clearing/?lang=zh)
 
-What happens if a strategy makes 80 XLM in week one and nothing in week two? The second payout can be **20 XLM or zero**. Try [the same prices under two agreements](https://unitturn.github.io/orbit-clearing/?lang=en&view=ledger). The first two columns of payouts show how timing changes what each participant receives.
+What happens if a strategy makes 80 XLM in week one and nothing in week two? The second payout can be **20 XLM or zero**. Compare [the two agreements side by side](https://unitturn.github.io/orbit-clearing/?lang=en&view=ledger) and look at P02.
 
 [![See how a 30 percent treasury share works with weighted collateral](docs/cover.jpg)](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)
 
@@ -26,7 +26,7 @@ Open [the English app](http://127.0.0.1:4173/?lang=en) or [the Chinese app](http
 
 1. Open **Risk lab**. A low-price rule won just 2 of 30 paper trades on the sample day, yet its paper P&L was positive. Check its drawdown, concentration and loss streak. Change slippage to see how fragile this is.
 2. Open **Orbit** and select **Recurring**. Jump to P02. The price was flat after an 80 XLM gain. Half the retained 40 pays another 20. Switch to **High-water mark** on the same period. The first payout was 80, so the second is zero.
-3. Inspect the **Ledger**. Compare the two schedules and the final balance of each account. Pick a row or a moving route on the globe for its transfers and XDR receipt.
+3. Inspect the **Ledger**. Pick a row or a moving route on the globe. **Check archive** compares the source signature, transaction hash, execution result and transfers against the selected receipt. **Check RPC** obtains the transaction independently from the network while it remains available.
 4. Select **Price gap** and **Close**. Losing 140 consumes the full 100 collateral. The treasury gets 960 of its 1,000 back. In **Drawdown stop**, compare the outstanding principal gap with the earlier distributions.
 5. Try **New simulation**. Change the deposit weights, cadence, payout rule and sample quotes. Switch on the oversize order or tamper test. A blocked packet never becomes an active local round.
 6. To create an optional public example, choose **Run on Testnet** in the footer and review the disclosure before confirming. Keep the tab open. The browser generates temporary accounts, obtains test tokens, deploys the bundled WASM and checks the settlement against the offline engine. Export the receipts before refreshing. Testnet broadcasts require internet, Web Crypto, Friendbot availability and a current browser. Only demonstration parameters are accepted.

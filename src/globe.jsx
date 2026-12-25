@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import { camera, routes, paintPlanet, paintFlow } from './planet.mjs'
-import { useT, colors, where, who, money } from './view.jsx'
+import { useT, colors, where, who, money, spotlight } from './view.jsx'
 import { raster } from 'orbit-data'
 import { LocateFixed, Pause, Play, Maximize2, Minimize2 } from 'lucide-react'
 
@@ -20,7 +20,7 @@ export default function Globe({ step, onPick, expanded, toggle }) {
   const [size, setSize] = useState([0, 0]),
     [angle, aim] = useState([46, 17]),
     [locked, setLocked] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [over, hover] = useState(-1),
+  const [over, hover] = React.useContext(spotlight),
     [vis, visible] = useState(true)
   const drag = useRef(),
     elapsed = useRef(0)
@@ -136,10 +136,14 @@ export default function Globe({ step, onPick, expanded, toggle }) {
               <button
                 key={i}
                 title={role + ' · ' + where(t)[i]}
-                className={'pin ' + (active ? 'lit ' : '') + (i === 5 ? 'vault' : '')}
+                className={
+                  'pin ' + (active ? 'lit ' : '') + (i === 5 ? 'vault' : '') + (over === i ? ' hot' : '')
+                }
                 onClick={() => onPick(i)}
                 onMouseEnter={() => hover(i)}
                 onMouseLeave={() => hover(-1)}
+                onFocus={() => hover(i)}
+                onBlur={() => hover(-1)}
                 style={{ left: px, top: py, '--pin': a?.color || colors[i] }}
               >
                 <span>{where(t)[i]}</span>

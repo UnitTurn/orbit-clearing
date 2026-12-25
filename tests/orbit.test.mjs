@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { X, defaults, examples, calculate, kernel, digest, hex, pack } from '../src/engine.mjs'
 import { backtest } from '../src/risk.mjs'
 import { seal } from '../src/seal.mjs'
+import { inspectReceipt } from '../src/receipt.mjs'
 import { xdr, scValToNative, Networks, TransactionBuilder } from '@stellar/stellar-sdk'
 
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url))
@@ -84,4 +85,7 @@ test('archived first dividend matches the signed Testnet envelope and actual tok
   }
   assert.deepEqual(actual, calc(defaults).rows[0].shares)
   assert.deepEqual(actual, tx.amounts)
+  assert.equal(inspectReceipt(tx, proof, session).transfers, 4)
+  const altered = { ...tx, amounts: tx.amounts.map((amount, i) => (i === 0 ? amount + 1 : amount)) }
+  assert.throws(() => inspectReceipt(altered, proof, session), /Receipt does not match/)
 })

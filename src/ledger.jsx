@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { inspectReceipt } from './receipt.mjs'
 import {
   Download,
   Box,
@@ -38,6 +39,7 @@ import {
   reason,
   download,
   downloadReceipt,
+  getReceipt,
   from64,
 } from './view.jsx'
 
@@ -53,10 +55,51 @@ function label(t, tx) {
     close: t('最终清算', 'Final release'),
   }[tx.name]
 }
-export function Receipt({ tx }) {
+export function Receipt({ tx, deployment = book }) {
   const t = useT()
   const [loading, set] = useState(false),
     [feedback, msg] = useState(null)
+  function compare(raw, online) {
+    try {
+      const { transfers } = inspectReceipt(tx, raw, deployment)
+      const detail =
+        transfers == null
+          ? ''
+          : t('，已匹配 ' + transfers + ' 笔转账', ' · ' + transfers + ' transfers matched')
+      msg(
+        online
+          ? t(
+              'RPC 已确认该账本中的交易，签名和结果一致',
+              'RPC confirmed this ledger. Signature and result match',
+            ) + detail
+          : t('归档签名、交易哈希和结果一致', 'Archive signature, transaction hash and result match') +
+              detail +
+              t(
+                '。离线核对不证明交易已被网络收录。',
+                '. Offline checks do not establish ledger inclusion.',
+              ),
+      )
+    } catch {
+      msg(
+        t(
+          '回执不匹配或无法解析，请在区块浏览器中检查。',
+          'Receipt mismatch or decode error. Check the explorer.',
+        ),
+      )
+    }
+  }
+  async function localCheck() {
+    try {
+      compare(await getReceipt(tx), false)
+    } catch {
+      msg(
+        t(
+          '无法读取内嵌回执，请在源码包中查看。',
+          'Could not read this archive. See the receipts in the source package.',
+        ),
+      )
+    }
+  }
   async function check() {
     set(true)
     msg(null)
@@ -75,7 +118,10 @@ export function Receipt({ tx }) {
       if (!res.ok) throw Error('RPC ' + res.status)
       const { result } = await res.json()
       if (result?.status === 'SUCCESS' && result.ledger === tx.ledger) {
-        msg(t('已由 Stellar RPC 确认，账本高度一致。', 'Stellar RPC confirmed success in this ledger.'))
+        compare(
+          { envelope: result.envelopeXdr, result: result.resultXdr, meta: result.resultMetaXdr },
+          true,
+        )
       } else if (result?.status === 'NOT_FOUND')
         msg(
           t(
@@ -93,7 +139,7 @@ export function Receipt({ tx }) {
   }
   async function save() {
     try {
-      await downloadReceipt(tx)
+      await downloadReceipt(tx, deployment)
     } catch {
       msg(
         t(
@@ -120,6 +166,10 @@ export function Receipt({ tx }) {
       </div>
       <div className="row links">
         <Ext href={txURL(tx.hash)}>{t('浏览器', 'Explorer')}</Ext>
+        <button onClick={localCheck} disabled={loading}>
+          <ShieldCheck size={14} />
+          {t('核对归档', 'Check archive')}
+        </button>
         <button onClick={check} disabled={loading}>
           <ScanLine size={14} />
           {loading ? t('查询中…', 'Checking…') : t('在线核验', 'Check RPC')}
@@ -273,7 +323,7 @@ export function Details({ step, round, cfg, commitment, custom, record, pick, ex
           </>
         )}
         {txs.map((tx) => (
-          <Receipt key={tx.hash} tx={tx} />
+          <Receipt key={tx.hash} tx={tx} deployment={record?.contract ? record : book} />
         ))}
         {!record && (
           <Noted>{t('离线实验，未广播任何交易。', 'Local simulation. No transaction was sent.')}</Noted>

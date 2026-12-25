@@ -103,7 +103,7 @@ const result = html
       '</pre></body>',
   )
 await writeFile(join('dist', 'Orbit.html'), result)
-await mkdir('docs', { recursive:true })
+await mkdir('docs', { recursive: true })
 await writeFile(join('docs', 'index.html'), result)
 await writeFile(join('docs', '.nojekyll'), '')
 console.log(

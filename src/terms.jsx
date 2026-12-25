@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import {
   useT,
+  spotlight,
   who,
   where,
   Actor,
@@ -30,12 +31,22 @@ import {
 
 export function Distribution({ calc, amounts, onPick }) {
   const t = useT()
+  const [over, hover] = React.useContext(spotlight)
   const data = calc.weights.slice(0, 4)
   return (
     <>
       <div className="stack">
         {data.map((n, i) => (
-          <span key={i} style={{ width: n / X + '%', background: colors[i] }} />
+          <span
+            key={i}
+            style={{
+              width: n / X + '%',
+              background: colors[i],
+              opacity: over >= 0 && over < 4 && over !== i ? 0.28 : 1,
+            }}
+            onPointerEnter={() => hover(i)}
+            onPointerLeave={() => hover(-1)}
+          />
         ))}
       </div>
       {data.map((n, i) => (

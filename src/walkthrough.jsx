@@ -2,9 +2,8 @@ import React, { useRef, useState } from 'react'
 import { ArrowUpRight, Download, ArrowRight, Film } from 'lucide-react'
 import { useT, Modal } from './view.jsx'
 
-const assets = location.protocol === 'file:' && /\/dist\/[^/]*$/i.test(location.pathname)
-  ? '../docs/'
-  : './'
+const assets =
+  location.protocol === 'file:' && /\/dist\/[^/]*$/i.test(location.pathname) ? '../docs/' : './'
 
 export function Walkthrough({ exit, playOnOpen, jump }) {
   const t = useT()
@@ -27,14 +26,24 @@ export function Walkthrough({ exit, playOnOpen, jump }) {
     video.play().catch(() => {})
   }
   return (
-    <Modal wide title={t('Orbit 演示导览','Orbit walkthrough')} exit={exit}>
+    <Modal wide title={t('Orbit 演示导览', 'Orbit walkthrough')} exit={exit}>
       <div className="modal-scroll">
         {missing ? (
           <div className="film-missing">
-            <Film size={26}/>
-            <p>{t('本地视频不在当前目录，可在公开演示页观看。','This copy is missing the video. Open the hosted walkthrough.')}</p>
-            <a className="ext" href="https://unitturn.github.io/orbit-clearing/?watch=1" rel="noreferrer" target="_blank">
-              {t('打开演示页','Watch online')} <ArrowUpRight size={16}/>
+            <Film size={26} />
+            <p>
+              {t(
+                '本地视频不在当前目录，可在公开演示页观看。',
+                'This copy is missing the video. Open the hosted walkthrough.',
+              )}
+            </p>
+            <a
+              className="ext"
+              href="https://unitturn.github.io/orbit-clearing/?watch=1"
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t('打开演示页', 'Watch online')} <ArrowUpRight size={16} />
             </a>
           </div>
         ) : (
@@ -45,29 +54,42 @@ export function Walkthrough({ exit, playOnOpen, jump }) {
             playsInline
             autoPlay={!!playOnOpen}
             preload="metadata"
-            poster={assets+'cover.jpg'}
+            poster={assets + 'cover.jpg'}
             src={movie}
-            onError={()=>fail(true)}
-            onTimeUpdate={e=>select(Math.min(4,Math.floor(e.currentTarget.currentTime/19.2)))}
+            onError={() => fail(true)}
+            onTimeUpdate={(e) => select(Math.min(4, Math.floor(e.currentTarget.currentTime / 19.2)))}
           >
-            <track kind="subtitles" src={assets+'zh.vtt'} srcLang="zh" label="中文" default={t(true,false)} />
-            <track kind="captions" src={assets+'en.vtt'} srcLang="en" label="English" />
+            <track
+              kind="subtitles"
+              src={assets + 'zh.vtt'}
+              srcLang="zh"
+              label="中文"
+              default={t(true, false)}
+            />
+            <track kind="captions" src={assets + 'en.vtt'} srcLang="en" label="English" />
           </video>
         )}
         <div className="chapters">
-          {chapters.map(([name],i)=>
-            <button key={name} aria-current={i===current?'step':undefined}
-              onClick={()=>missing ? jump(...chapters[i].slice(1)) : seek(i)}>
-              <small>{['0:00','0:19','0:38','0:58','1:17'][i]}</small>
+          {chapters.map(([name], i) => (
+            <button
+              key={name}
+              aria-current={i === current ? 'step' : undefined}
+              onClick={() => (missing ? jump(...chapters[i].slice(1)) : seek(i))}
+            >
+              <small>{['0:00', '0:19', '0:38', '0:58', '1:17'][i]}</small>
               {name}
             </button>
-          )}
+          ))}
         </div>
       </div>
       <footer>
-        {!missing && <a className="ext" href={movie} download="Orbit-demo.mp4"><Download size={15}/> MP4</a>}
-        <button className="primary" onClick={()=>jump(...chapters[current].slice(1))}>
-          {t('进入互动场景','Explore this chapter')} <ArrowRight size={16}/>
+        {!missing && (
+          <a className="ext" href={movie} download="Orbit-demo.mp4">
+            <Download size={15} /> MP4
+          </a>
+        )}
+        <button className="primary" onClick={() => jump(...chapters[current].slice(1))}>
+          {t('进入互动场景', 'Explore this chapter')} <ArrowRight size={16} />
         </button>
       </footer>
     </Modal>

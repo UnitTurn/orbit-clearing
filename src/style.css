@@ -306,49 +306,145 @@ code {
 .actions {
   gap: 22px;
 }
-.watch, .source-link {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  color:var(--soft);
-  font-size:13px;
-  white-space:nowrap;
+.watch,
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
 }
-.watch { min-height:39px; padding:6px 10px; border:1px solid var(--edge); border-radius:9px; }
-.watch:hover {background:#16283a}
-.watch svg {color:var(--mint)}
-.watch b {font:500 11px var(--mono);color:var(--dim)}
-.source-link {font-size:12px;color:var(--dim)}
-.walkthrough {width:100%; display:block; aspect-ratio:16/9; max-height:62dvh; background:#02060c}
-.walkthrough::cue {font:500 16px sans-serif; background:rgba(4,12,24,.85);color:#f3f8ff}
-.film-missing {display:grid; gap:16px; justify-items:center; padding:32px}
-.chapters {display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:12px 16px;}
-.chapters button {display:grid; gap:5px; padding:10px 5px; justify-items:center; align-content:start;
-  color:var(--soft);font-size:13px;text-align:center}
-.chapters button small {font:500 12px var(--mono)}
-.chapters button[aria-current] {background:#14312f; color:var(--mint)}
-.chapters button[aria-current] small {color:var(--mint)}
-.chapters button:hover {background:#1a2a3d}
-.strip .actions {gap:12px; flex:none}
-.strip:has(.presets button:nth-child(5)) .mode {display:none}
-@media(max-width:1160px){.strip .mode {display:none}}
-@media(max-width:1020px){
-  .strip .watch span {display:none}
-  .strip .presets{flex-wrap:wrap}
+.watch {
+  min-height: 39px;
+  padding: 6px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
 }
-@media(max-width:760px){
-  .strip .watch {padding:6px 9px}
-  .strip .actions {gap:6px}
-  .chapters{padding:8px 6px; gap:2px}
-  .chapters button{font-size:11px; padding:9px 2px}
-  .chapters button small{font-size:10px}
-  .en .strip .presets{display:grid;grid-template-columns:1fr 1fr; flex:1}
+.watch:hover {
+  background: #16283a;
 }
-@media(max-width:460px){
-  .strip .presets{display:grid;grid-template-columns:1fr 1fr;flex:1}
-  .strip .actions{display:grid;grid-template-rows:1fr 1fr;gap:4px}
-  .strip .actions button{min-height:32px; padding-block:6px;}
-  .fineprint .source-link,.fineprint .broadcast{font-size:11px}
+.watch svg {
+  color: var(--mint);
+}
+.watch b {
+  font: 500 11px var(--mono);
+  color: var(--dim);
+}
+.source-link {
+  font-size: 12px;
+  color: var(--dim);
+}
+.walkthrough {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  max-height: 62dvh;
+  background: #02060c;
+}
+.walkthrough::cue {
+  font: 500 16px sans-serif;
+  background: rgba(4, 12, 24, 0.85);
+  color: #f3f8ff;
+}
+.film-missing {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  padding: 32px;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 12px 16px;
+}
+.chapters button {
+  display: grid;
+  gap: 5px;
+  padding: 10px 5px;
+  justify-items: center;
+  align-content: start;
+  color: var(--soft);
+  font-size: 13px;
+  text-align: center;
+}
+.chapters button small {
+  font: 500 12px var(--mono);
+}
+.chapters button[aria-current] {
+  background: #14312f;
+  color: var(--mint);
+}
+.chapters button[aria-current] small {
+  color: var(--mint);
+}
+.chapters button:hover {
+  background: #1a2a3d;
+}
+.strip .actions {
+  gap: 12px;
+  flex: none;
+}
+.strip:has(.presets button:nth-child(5)) .mode {
+  display: none;
+}
+@media (max-width: 1160px) {
+  .strip .mode {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  .strip .watch span {
+    display: none;
+  }
+  .strip .presets {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .strip .watch {
+    padding: 6px 9px;
+  }
+  .strip .actions {
+    gap: 6px;
+  }
+  .chapters {
+    padding: 8px 6px;
+    gap: 2px;
+  }
+  .chapters button {
+    font-size: 11px;
+    padding: 9px 2px;
+  }
+  .chapters button small {
+    font-size: 10px;
+  }
+  .en .strip .presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+  }
+}
+@media (max-width: 460px) {
+  .strip .presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+  }
+  .strip .actions {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .strip .actions button {
+    min-height: 32px;
+    padding-block: 6px;
+  }
+  .fineprint .source-link,
+  .fineprint .broadcast {
+    font-size: 11px;
+  }
 }
 .mode,
 .inline,
@@ -632,6 +728,7 @@ code {
   opacity: 0.3;
 }
 .pin:hover,
+.pin.hot,
 .pin:focus-visible {
   border-color: color-mix(in srgb, var(--pin) 60%, transparent);
   transform: translateY(-1px);
@@ -744,6 +841,18 @@ button.actor:hover,
 }
 .actor:hover > svg {
   color: var(--role);
+}
+.actor.hot {
+  background: color-mix(in srgb, var(--role) 8%, transparent);
+  box-shadow: inset 2px 0 var(--role);
+}
+.actor.hot .actor-data,
+.actor.hot b,
+.actor.hot > svg {
+  color: var(--role);
+}
+.stack span {
+  transition: opacity 0.18s;
 }
 .avatar {
   display: grid;
@@ -1536,7 +1645,7 @@ summary {
     gap: 8px;
   }
   .pin {
-    padding: 5px 7px;
+    padding: 5px 8px 5px 14px;
   }
   .metric {
     padding-left: 0;
@@ -2000,7 +2109,7 @@ summary {
     text-overflow: ellipsis;
   }
   .pin {
-    padding: 4px 6px;
+    padding: 4px 6px 4px 12px;
     min-width: 50px;
     font-size: 10px;
     border-radius: 6px;
@@ -2010,6 +2119,11 @@ summary {
   }
   .en .pin b {
     font-size: 9px;
+  }
+  .pin::before {
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
   }
 }
 @media (max-width: 420px) {
