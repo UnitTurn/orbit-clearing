@@ -4,32 +4,34 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import { deflateRawSync } from 'node:zlib'
+import { texture } from './texture.mjs'
+import { checkedArchive } from '../src/oracle-model.mjs'
+import { kernel } from '../src/engine.mjs'
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
 const read = async (file) => readFile(file, 'utf8')
 const base64 = async (file) => (await readFile(file)).toString('base64')
 const land = JSON.parse(await read('assets/land.geojson'))
-import { texture } from './texture.mjs'
-const runs = (await readdir('evidence'))
-  .filter((p) => p.startsWith('run-'))
-  .sort()
-  .reverse()
-const books = await Promise.all(
-  runs.map(async (path) => ({
-    path,
-    book: JSON.parse(await read('evidence/' + path + '/session.json')),
-  })),
-)
-const chosen = books.find((x) => x.book.finished) || books[0]
-if (!chosen) throw Error('Missing example receipts')
-const { book, path } = chosen
-const archive = JSON.parse(await read('evidence/' + path + '/receipts.json'))
+// Pin the two public archives so a fresh local broadcast cannot change the review.
+const baseline = 'evidence/run-1798178086064/'
+const book = JSON.parse(await read(baseline + 'session.json'))
+if (!book.finished || book.rounds.length !== 4) throw Error('Incomplete stress-test archive')
+const archive = JSON.parse(await read(baseline + 'receipts.json'))
 const zipped = deflateRawSync(JSON.stringify(archive)).toString('base64')
+const refDir = 'evidence/reflector-v2/'
+const refBook = JSON.parse(await read(refDir + 'session.json'))
+const binary = await readFile('wasm/settlement.wasm')
+if (!checkedArchive(kernel(binary), refBook)) throw Error('Missing completed oracle settlements')
+const refZip = deflateRawSync(await read(refDir + 'receipts.json')).toString('base64')
 const data = {
+  enCaptions: JSON.stringify(await read('docs/en.vtt')),
+  zhCaptions: JSON.stringify(await read('docs/zh.vtt')),
+  refBook: JSON.stringify(refBook),
+  refZip: JSON.stringify(refZip),
   book: JSON.stringify(book),
   receipts: JSON.stringify(zipped),
   raster: JSON.stringify(texture(0.68, land)),
   vault: JSON.stringify(await base64('wasm/orbit_vault.wasm')),
-  binary: JSON.stringify(await base64('wasm/settlement.wasm')),
+  binary: JSON.stringify(binary.toString('base64')),
 }
 const bundled = await build({
   entryPoints: ['src/app.jsx'],
@@ -56,7 +58,7 @@ const bundled = await build({
     },
   ],
 })
-let css = await read('src/style.css')
+let css = (await read('src/style.css')) + '\n' + (await read('src/oracle.css'))
 const sans = await base64(
   'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
 )
@@ -72,6 +74,7 @@ for (const key of Object.keys(bundled.metafile.inputs)) {
   if (match) packages.add(match[1])
 }
 const notices = [
+  'BTC/USD observations · Reflector External CEX & DEX Pulse, Stellar Testnet · https://reflector.network/docs',
   'Map data · Natural Earth, 1:110m land, public domain',
   'Market sample · Polymarket Gamma and Data API v2, December 21, 2026 UTC',
   'Stellar Soroban SDK · Apache-2.0 · https://github.com/stellar/rs-soroban-sdk',

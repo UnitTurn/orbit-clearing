@@ -1,0 +1,489 @@
+{
+  "version": 2,
+  "network": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "contract": "CCQJIDYNZBMIDFXNDSKM5V3EEBT2VDQM3KWM62JVLT2ANUSZRWPH4OCF",
+  "wasmHash": "aab8994450b6a8f29fa3d4de09a1992133197626743774445826e0d572ff9b83",
+  "accounts": [
+    "GD3AICQU4BOCH6AFVJWDOTMSD6B3DJ2NZCCM2ERIFG237FKSIIQDLOGS",
+    "GBW7XB772GP65KOISFKRBKVC5MSKSRQR5G7VUVULPK7YQB4TSOE7DKMN",
+    "GC5RYNFQDQJBNOIXD54I5CTCWOB2FB3MRNOQIWZGRZLISVKPCPSPU2JK",
+    "GCZI4LHCLOBLW3U5XH53UI2DOYH2G6GEEW4QZ4G3BI6URO2AM3FBEZLB",
+    "GDPJLI7R4O7M5MGNLYFHAV7ST7I2BP2R62QL7TV3SBNJB2VQRPCZ2YOV"
+  ],
+  "feed": {
+    "contract": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63",
+    "asset": "BTC",
+    "base": "USD",
+    "decimals": 14,
+    "resolution": 300
+  },
+  "t0": 1798184700,
+  "setup": [
+    {
+      "name": "createAccounts",
+      "hash": "035b44f344e477e2a6b095986446a958e4ff75792348c465fed2b4c91a47e27a",
+      "ledger": 6432092,
+      "timestamp": 1798184119,
+      "eventCount": 5
+    },
+    {
+      "name": "upload",
+      "hash": "faeb9518191ea4b897338c4ef065d31672b592b8efd2ac1bb911fb2def7845f2",
+      "ledger": 6432093,
+      "timestamp": 1798184124,
+      "eventCount": 0
+    },
+    {
+      "name": "deploy",
+      "hash": "96d5e9a1935648305184a1dfe7aa40dcbd2ac284a979b5b99ace022a29e5c5e6",
+      "ledger": 6432094,
+      "timestamp": 1798184129,
+      "eventCount": 0
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "mode": 0,
+      "t0": 1798184700,
+      "status": "closed",
+      "observations": [
+        {
+          "timestamp": 1798184700,
+          "price": "4948270404350434979"
+        },
+        {
+          "timestamp": 1798185000,
+          "price": "4960430466845300275"
+        },
+        {
+          "timestamp": 1798185300,
+          "price": "5000176734352182708"
+        },
+        {
+          "timestamp": 1798185600,
+          "price": "5000731246446459738"
+        }
+      ],
+      "txs": [
+        {
+          "name": "open_ref",
+          "hash": "6ba7ab76226f8e644cdef3c051eee099892a3bb5cdaa6482a7a8088233d2ce28",
+          "ledger": 6432095,
+          "timestamp": 1798184134,
+          "eventCount": 1
+        },
+        {
+          "name": "fund_ref",
+          "hash": "4bd3cc9ef93e7b92c40f8f529c0202546b71cd5ea2bc2b81c4460f53cc825cd4",
+          "ledger": 6432097,
+          "timestamp": 1798184144,
+          "eventCount": 2,
+          "slot": 1,
+          "deposit": 200000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "e09563bded7412408c0baba200ae1c311ae12d0362983677998504959363d74f",
+          "ledger": 6432098,
+          "timestamp": 1798184149,
+          "eventCount": 2,
+          "slot": 2,
+          "deposit": 480000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "da53534adfde320f0f14ebb83b449f09ffdfb67ed5061343cbf6896bc5f3ad6b",
+          "ledger": 6432099,
+          "timestamp": 1798184154,
+          "eventCount": 2,
+          "slot": 3,
+          "deposit": 320000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "4b8d95f3461898f37fb4a64de312d861647ec385bd0df40a97ed5c3b5c2342cd",
+          "ledger": 6432100,
+          "timestamp": 1798184159,
+          "eventCount": 2,
+          "slot": 4,
+          "deposit": 1000000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "c4cf55cd5f57f0833ecb50876ec96ae4c9f8becbca57d24fb2025b05eb8a8f72",
+          "ledger": 6432101,
+          "timestamp": 1798184164,
+          "eventCount": 2,
+          "slot": 0,
+          "deposit": 10000000000
+        },
+        {
+          "name": "tick_ref",
+          "hash": "b406bae77e00966a623b137c927427d5eb5af336ba1bedf7a92060c51ee31274",
+          "ledger": 6432276,
+          "timestamp": 1798185039,
+          "eventCount": 6,
+          "period": 1,
+          "amounts": [
+            60000000,
+            32307692,
+            64615385,
+            43076923,
+            0
+          ]
+        },
+        {
+          "name": "tick_ref",
+          "hash": "b8763669b5bac7987d951bf0742c020ebdea884091e780b6065f51b4d50be2b3",
+          "ledger": 6432335,
+          "timestamp": 1798185334,
+          "eventCount": 6,
+          "period": 2,
+          "amounts": [
+            90000000,
+            48461538,
+            96923077,
+            64615385,
+            0
+          ]
+        },
+        {
+          "name": "tick_ref",
+          "hash": "6c4f978c9767dd85deb9a629b7c45d3cd8b3ae9b70acdc8a71b9cdca94eb12a8",
+          "ledger": 6432395,
+          "timestamp": 1798185634,
+          "eventCount": 6,
+          "period": 3,
+          "amounts": [
+            75000000,
+            40384615,
+            80769231,
+            53846154,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "32433166dba28d6cdb75a09d1aa10ccbc3500c96c3fd84741efccc282c927960",
+          "ledger": 6432397,
+          "timestamp": 1798185644,
+          "eventCount": 5,
+          "amounts": [
+            10075000000,
+            240384615,
+            560769231,
+            373846154,
+            0
+          ]
+        }
+      ],
+      "agreementXdr": "AAAAEQAAAAEAAAAaAAAADwAAAAZhY3RvcnMAAAAAABAAAAABAAAABQAAABIAAAAAAAAAAPYEChTgXCP4BapsN02SH4Oxp03IhM0SKCm1v5VSQiA1AAAAEgAAAAAAAAAAbfuH/9Gf7qnIkVUQqqLrJKlGEem/WlaLer+IB5OTifEAAAASAAAAAAAAAAC7HDSwHBIWuRcfeI6KYrODoodsi10EWyaOVolVTxPk+gAAABIAAAAAAAAAALKOLOJbgrtunbn7uiNDdg+jeMQluQzw2wo9SLtAZsoSAAAAEgAAAAAAAAAA3pWj8eO+zrDNXgpwV/Kf0aC/Ufagv867kFqQ6rCLxZ0AAAAPAAAABWFzc2V0AAAAAAAADwAAAANCVEMAAAAADwAAAARiYXNlAAAADwAAAANVU0QAAAAADwAAAARjb3N0AAAAAwAAADwAAAAPAAAACGRlY2ltYWxzAAAAAwAAAA4AAAAPAAAADWRlcG9zaXRfdW50aWwAAAAAAAAFAAAAAGsuHt4AAAAPAAAACGRlcG9zaXRzAAAAEAAAAAEAAAAFAAAABgAAAAJUC+QAAAAABgAAAAAL68IAAAAABgAAAAAcnDgAAAAABgAAAAATEtAAAAAABgAAAAA7msoAAAAADwAAAAlkaXJlY3Rpb24AAAAAAAAPAAAAAlVwAAAAAAAPAAAABmV4cGlyeQAAAAAADwAAAAlsYXN0X2RvbmUAAAAAAAAPAAAABGZlZWQAAAASAAAAAbDspE55t8WuEPt1zFws+tftR+5rM7N62QAw8PXYU5iYAAAADwAAAApmaXJzdF9sb3NzAAAAAAAAAAAAAAAAAA8AAAACaWQAAAAAAAMAAAABAAAADwAAAARtb2RlAAAAAwAAAAAAAAAPAAAACm11bHRpcGxpZXIAAAAAAAMAAAB4AAAADwAAAAduZXR3b3JrAAAAAA0AAAAgzuAwLVmETTK9ypFcggPdRLM/u37cGQUeo3q+3yjs1HIAAAAPAAAACHBvb2xfYnBzAAAAAwAAC7gAAAAPAAAABHJhdGUAAAADAAAAMgAAAA8AAAAKcmVzb2x1dGlvbgAAAAAAAwAAASwAAAAPAAAABXNpemVzAAAAAAAAEAAAAAEAAAADAAAAAwAAAGQAAAADAAAAZAAAAAMAAAAyAAAADwAAAAhzdG9wX2JwcwAAAAMAAAPoAAAADwAAAAJ0MAAAAAAABQAAAABrLh78AAAADwAAAAN0aWUAAAAAAwAAADwAAAAPAAAABXRva2VuAAAAAAAAEgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAA8AAAAFdmF1bHQAAAAAAAASAAAAAaCUDw3IWIGW7RyUztdkIGeqjgzarM9pNVz0BtJZjZ5+AAAADwAAAAd2ZXJzaW9uAAAAAAMAAAACAAAADwAAAAZ3aW5kb3cAAAAAAAUAAAAAAAAOEA==",
+      "commitment": "30ad8cd99deaa97f315a32b62f54f9195f3841145fc2ea4687130b4ea79bb2d0",
+      "summary": {
+        "steps": [
+          {
+            "period": 1,
+            "size": 100,
+            "q": 100,
+            "delta": 400000000,
+            "gross": 400000000,
+            "peak": 400000000,
+            "paid": 200000000,
+            "cut": 200000000,
+            "stop": false,
+            "amounts": [
+              60000000,
+              32307692,
+              64615385,
+              43076923,
+              0
+            ]
+          },
+          {
+            "period": 2,
+            "size": 100,
+            "q": 100,
+            "delta": 400000000,
+            "gross": 800000000,
+            "peak": 800000000,
+            "paid": 500000000,
+            "cut": 300000000,
+            "stop": false,
+            "amounts": [
+              90000000,
+              48461538,
+              96923077,
+              64615385,
+              0
+            ]
+          },
+          {
+            "period": 3,
+            "size": 50,
+            "q": 100,
+            "delta": 200000000,
+            "gross": 1000000000,
+            "peak": 1000000000,
+            "paid": 750000000,
+            "cut": 250000000,
+            "stop": false,
+            "amounts": [
+              75000000,
+              40384615,
+              80769231,
+              53846154,
+              0
+            ]
+          }
+        ],
+        "paid": 750000000,
+        "bondUsed": 0,
+        "release": [
+          10075000000,
+          240384615,
+          560769231,
+          373846154,
+          0
+        ],
+        "totalReceived": [
+          10300000000,
+          361538460,
+          803076924,
+          535384616,
+          0
+        ],
+        "net": [
+          300000000,
+          161538460,
+          323076924,
+          215384616,
+          -1000000000
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "mode": 1,
+      "t0": 1798184700,
+      "status": "closed",
+      "observations": [
+        {
+          "timestamp": 1798184700,
+          "price": "4948270404350434979"
+        },
+        {
+          "timestamp": 1798185000,
+          "price": "4960430466845300275"
+        },
+        {
+          "timestamp": 1798185300,
+          "price": "5000176734352182708"
+        },
+        {
+          "timestamp": 1798185600,
+          "price": "5000731246446459738"
+        }
+      ],
+      "txs": [
+        {
+          "name": "open_ref",
+          "hash": "696edcd4402c3ead242f4926f9e6359c1681d5af172a8d555baf252aaf0aced7",
+          "ledger": 6432096,
+          "timestamp": 1798184139,
+          "eventCount": 1
+        },
+        {
+          "name": "fund_ref",
+          "hash": "1a0b1df9f4100a152b70890689b6bf47369ac965b6d0ee7793c9b97debf6c398",
+          "ledger": 6432102,
+          "timestamp": 1798184169,
+          "eventCount": 2,
+          "slot": 1,
+          "deposit": 200000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "6f7a30157fe986655c76332d0d225afd7dbc5c52b0b50f9897c98dca4bf9b6af",
+          "ledger": 6432103,
+          "timestamp": 1798184174,
+          "eventCount": 2,
+          "slot": 2,
+          "deposit": 480000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "7478bdb90ac52685e25b3e8c5cc5d7a224088c688b049a167f0cb153a13e24f9",
+          "ledger": 6432104,
+          "timestamp": 1798184179,
+          "eventCount": 2,
+          "slot": 3,
+          "deposit": 320000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "d4fac41582d0657bf9facb69c9d1b4c66ad82bc5b572955c65e88ba6177a2cba",
+          "ledger": 6432105,
+          "timestamp": 1798184184,
+          "eventCount": 2,
+          "slot": 4,
+          "deposit": 1000000000
+        },
+        {
+          "name": "fund_ref",
+          "hash": "092571d36ac875344b98c9d54d5b448ab155c262b23436d0a16f88ae262c0b20",
+          "ledger": 6432106,
+          "timestamp": 1798184189,
+          "eventCount": 2,
+          "slot": 0,
+          "deposit": 10000000000
+        },
+        {
+          "name": "tick_ref",
+          "hash": "94dd1efaea3fa8e9fbeca9d7da6493a15d30cb509fb9c083d98a9196cbac05cc",
+          "ledger": 6432275,
+          "timestamp": 1798185034,
+          "eventCount": 6,
+          "period": 1,
+          "amounts": [
+            120000000,
+            64615385,
+            129230769,
+            86153846,
+            0
+          ]
+        },
+        {
+          "name": "tick_ref",
+          "hash": "3c50296a8cfb0d9cffacd24e0c32683377db5c3c93bd27abd76a1ed82f238dbc",
+          "ledger": 6432336,
+          "timestamp": 1798185339,
+          "eventCount": 6,
+          "period": 2,
+          "amounts": [
+            120000000,
+            64615385,
+            129230769,
+            86153846,
+            0
+          ]
+        },
+        {
+          "name": "tick_ref",
+          "hash": "84374536574830be68d32b73e0661d82510217d5bee0214fcb2055c69075357b",
+          "ledger": 6432396,
+          "timestamp": 1798185639,
+          "eventCount": 6,
+          "period": 3,
+          "amounts": [
+            60000000,
+            32307692,
+            64615385,
+            43076923,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "bb01a9ebb435efedb31de4e73bbb475f4a6f6751e7c65aa64f4b58723e83bc56",
+          "ledger": 6432398,
+          "timestamp": 1798185649,
+          "eventCount": 5,
+          "amounts": [
+            10000000000,
+            200000000,
+            480000000,
+            320000000,
+            0
+          ]
+        }
+      ],
+      "agreementXdr": "AAAAEQAAAAEAAAAaAAAADwAAAAZhY3RvcnMAAAAAABAAAAABAAAABQAAABIAAAAAAAAAAPYEChTgXCP4BapsN02SH4Oxp03IhM0SKCm1v5VSQiA1AAAAEgAAAAAAAAAAbfuH/9Gf7qnIkVUQqqLrJKlGEem/WlaLer+IB5OTifEAAAASAAAAAAAAAAC7HDSwHBIWuRcfeI6KYrODoodsi10EWyaOVolVTxPk+gAAABIAAAAAAAAAALKOLOJbgrtunbn7uiNDdg+jeMQluQzw2wo9SLtAZsoSAAAAEgAAAAAAAAAA3pWj8eO+zrDNXgpwV/Kf0aC/Ufagv867kFqQ6rCLxZ0AAAAPAAAABWFzc2V0AAAAAAAADwAAAANCVEMAAAAADwAAAARiYXNlAAAADwAAAANVU0QAAAAADwAAAARjb3N0AAAAAwAAADwAAAAPAAAACGRlY2ltYWxzAAAAAwAAAA4AAAAPAAAADWRlcG9zaXRfdW50aWwAAAAAAAAFAAAAAGsuHt4AAAAPAAAACGRlcG9zaXRzAAAAEAAAAAEAAAAFAAAABgAAAAJUC+QAAAAABgAAAAAL68IAAAAABgAAAAAcnDgAAAAABgAAAAATEtAAAAAABgAAAAA7msoAAAAADwAAAAlkaXJlY3Rpb24AAAAAAAAPAAAAAlVwAAAAAAAPAAAABmV4cGlyeQAAAAAADwAAAAlsYXN0X2RvbmUAAAAAAAAPAAAABGZlZWQAAAASAAAAAbDspE55t8WuEPt1zFws+tftR+5rM7N62QAw8PXYU5iYAAAADwAAAApmaXJzdF9sb3NzAAAAAAAAAAAAAAAAAA8AAAACaWQAAAAAAAMAAAACAAAADwAAAARtb2RlAAAAAwAAAAEAAAAPAAAACm11bHRpcGxpZXIAAAAAAAMAAAB4AAAADwAAAAduZXR3b3JrAAAAAA0AAAAgzuAwLVmETTK9ypFcggPdRLM/u37cGQUeo3q+3yjs1HIAAAAPAAAACHBvb2xfYnBzAAAAAwAAC7gAAAAPAAAABHJhdGUAAAADAAAAZAAAAA8AAAAKcmVzb2x1dGlvbgAAAAAAAwAAASwAAAAPAAAABXNpemVzAAAAAAAAEAAAAAEAAAADAAAAAwAAAGQAAAADAAAAZAAAAAMAAAAyAAAADwAAAAhzdG9wX2JwcwAAAAMAAAPoAAAADwAAAAJ0MAAAAAAABQAAAABrLh78AAAADwAAAAN0aWUAAAAAAwAAADwAAAAPAAAABXRva2VuAAAAAAAAEgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAA8AAAAFdmF1bHQAAAAAAAASAAAAAaCUDw3IWIGW7RyUztdkIGeqjgzarM9pNVz0BtJZjZ5+AAAADwAAAAd2ZXJzaW9uAAAAAAMAAAACAAAADwAAAAZ3aW5kb3cAAAAAAAUAAAAAAAAOEA==",
+      "commitment": "1909424ba34ed28c28d40195e15f104fc8df6fa9ec50d52a4becc0c7bc74c503",
+      "summary": {
+        "steps": [
+          {
+            "period": 1,
+            "size": 100,
+            "q": 100,
+            "delta": 400000000,
+            "gross": 400000000,
+            "peak": 400000000,
+            "paid": 400000000,
+            "cut": 400000000,
+            "stop": false,
+            "amounts": [
+              120000000,
+              64615385,
+              129230769,
+              86153846,
+              0
+            ]
+          },
+          {
+            "period": 2,
+            "size": 100,
+            "q": 100,
+            "delta": 400000000,
+            "gross": 800000000,
+            "peak": 800000000,
+            "paid": 800000000,
+            "cut": 400000000,
+            "stop": false,
+            "amounts": [
+              120000000,
+              64615385,
+              129230769,
+              86153846,
+              0
+            ]
+          },
+          {
+            "period": 3,
+            "size": 50,
+            "q": 100,
+            "delta": 200000000,
+            "gross": 1000000000,
+            "peak": 1000000000,
+            "paid": 1000000000,
+            "cut": 200000000,
+            "stop": false,
+            "amounts": [
+              60000000,
+              32307692,
+              64615385,
+              43076923,
+              0
+            ]
+          }
+        ],
+        "paid": 1000000000,
+        "bondUsed": 0,
+        "release": [
+          10000000000,
+          200000000,
+          480000000,
+          320000000,
+          0
+        ],
+        "totalReceived": [
+          10300000000,
+          361538462,
+          803076923,
+          535384615,
+          0
+        ],
+        "net": [
+          300000000,
+          161538462,
+          323076923,
+          215384615,
+          -1000000000
+        ]
+      }
+    }
+  ],
+  "finished": true
+}

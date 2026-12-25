@@ -86,6 +86,14 @@ test('archived first dividend matches the signed Testnet envelope and actual tok
   assert.deepEqual(actual, calc(defaults).rows[0].shares)
   assert.deepEqual(actual, tx.amounts)
   assert.equal(inspectReceipt(tx, proof, session).transfers, 4)
+  assert.throws(
+    () => inspectReceipt({ ...tx, name: 'tick_ref' }, proof, session),
+    /Receipt does not match/,
+  )
+  assert.throws(
+    () => inspectReceipt(tx, proof, { ...session, rounds: [{ ...session.rounds[0], id: 2 }] }),
+    /Receipt does not match/,
+  )
   const altered = { ...tx, amounts: tx.amounts.map((amount, i) => (i === 0 ? amount + 1 : amount)) }
   assert.throws(() => inspectReceipt(altered, proof, session), /Receipt does not match/)
 })

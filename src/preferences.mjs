@@ -1,5 +1,5 @@
 const key = 'orbit-clearing:language:v1'
-const views = ['orbit', 'ledger', 'risk', 'evidence']
+const views = ['orbit', 'ledger', 'risk', 'evidence', 'oracle']
 const cases = ['recurring', 'high-water', 'gap', 'drawdown']
 
 function languageOf(value) {
@@ -42,7 +42,8 @@ export function rememberLanguage(lang) {
 // Only read-only views can be opened by URL. Never accept custom terms or broadcasts.
 export function landing(search) {
   const q = new URLSearchParams(search)
-  const view = Math.max(0, views.indexOf(q.get('view')))
+  const view =
+    !q.has('view') && !q.has('case') && !q.has('period') ? 4 : Math.max(0, views.indexOf(q.get('view')))
   const scenario = Math.max(0, cases.indexOf(q.get('case')))
   const period = Number(q.get('period'))
   const max = [6, 6, 1, 2][scenario]

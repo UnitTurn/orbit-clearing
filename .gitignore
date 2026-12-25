@@ -6,6 +6,8 @@ contract/test_snapshots/
 *.pem
 .stellar/
 .orbit-run/
+# Keep the submitted pair separate from optional CLI demonstrations.
+evidence/reflector-v2-*/
 *.log
 .DS_Store
 *.tmp

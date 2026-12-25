@@ -62,6 +62,7 @@ import Globe from './globe.jsx'
 import { LiveDialog, liveRecord } from './live.jsx'
 import { initialLanguage, rememberLanguage, landing } from './preferences.mjs'
 import { Walkthrough } from './walkthrough.jsx'
+import { Oracle } from './oracle.jsx'
 
 const entry = landing(location.search)
 
@@ -222,11 +223,7 @@ function Metric({ cfg, step, round, go, show, commitment, record }) {
           : r
             ? [
                 [t('本次之前已分', 'Prior payouts'), money(r.paid - r.slice)],
-                [
-                  t('期末未分配净额', 'Retained profit'),
-                  money(r.retained),
-                  r.retained < 0 ? 'loss' : '',
-                ],
+                [t('期末未分配净额', 'Retained profit'), money(r.retained), r.retained < 0 ? 'loss' : ''],
                 [t('峰值回撤', 'Drawdown'), pct(r.dd) + ' / 10%', r.stopped ? 'loss' : ''],
               ]
             : [
@@ -493,10 +490,13 @@ function App({ en, change }) {
     [dialog, popup] = useState(entry.watch ? { name: 'film' } : null),
     [expanded, expand] = useState(false)
   const [session, update] = useState({})
+  const [source, setSource] = useState(
+    new URLSearchParams(location.search).get('source') === 'settled' ? 'settled' : 'example',
+  )
   const focus = useState(-1)
   const live = useMemo(() => liveRecord(session.output), [session.output])
   const record = which === 5 ? live : which === 4 ? null : book.rounds[which],
-    cfg = record?.terms || custom.cfg
+    cfg = record?.terms || custom?.cfg || book.rounds[0].terms
   const round = useMemo(() => createRound(t, cfg, record), [cfg, en, record])
   const idx = Math.min(pos, round.steps.length - 1),
     step = round.steps[idx],
@@ -546,6 +546,24 @@ function App({ en, change }) {
     window.scrollTo(0, 0)
   }
   useEffect(() => {
+    // Keep shared links read-only, even after changing the scenario or opening a video.
+    const url = new URL(location.href)
+    url.searchParams.set('view', ['orbit', 'ledger', 'risk', 'evidence', 'oracle'][page])
+    if (page === 4) url.searchParams.set('source', source)
+    else url.searchParams.delete('source')
+    const scenario = ['recurring', 'high-water', 'gap', 'drawdown'][which]
+    if (page <= 1 && scenario) url.searchParams.set('case', scenario)
+    else url.searchParams.delete('case')
+    if (page <= 1 && scenario && step.key === 'tick')
+      url.searchParams.set('period', String(step.row.period))
+    else url.searchParams.delete('period')
+    try {
+      window.history.replaceState(null, '', url)
+    } catch {
+      /* Disallowed in some local-file viewers. */
+    }
+  }, [page, which, idx, source])
+  useEffect(() => {
     if (!playing) return
     const timer = setTimeout(() => (end ? play(false) : setPos((n) => n + 1)), 3400 / pace)
     return () => clearTimeout(timer)
@@ -566,12 +584,13 @@ function App({ en, change }) {
     return () => window.removeEventListener('keydown', key)
   })
   const labels = [
-    t('清算台', 'Orbit'),
+    t('压力测试', 'Stress tests'),
     t('分润账本', 'Ledger'),
     t('风险筛查', 'Risk lab'),
     t('链上凭证', 'Evidence'),
+    t('预言机', 'Oracle'),
   ]
-  const pages = [Globe2, BookOpen, ShieldCheck, Boxes]
+  const pages = [Globe2, BookOpen, ShieldCheck, Boxes, Activity]
   const lab = () => open({ name: 'lab' })
   const accept = (cfg, seal) => {
     local({ cfg, seal })
@@ -594,7 +613,8 @@ function App({ en, change }) {
         <div className="boundary">
           <Brand />
           <nav>
-            {labels.map((label, i) => {
+            {[4, 0, 1, 2, 3].map((i) => {
+              const label = labels[i]
               const Icon = pages[i]
               return (
                 <button
@@ -609,12 +629,9 @@ function App({ en, change }) {
             })}
           </nav>
           <div className="utilities">
-            <button
-              className={'net ' + (!record && page !== 3 ? 'local' : '')}
-              onClick={() => showPage(3)}
-            >
+            <button className={'net ' + (!record && page < 2 ? 'local' : '')} onClick={() => showPage(3)}>
               <i className="dot" />
-              {record || page === 3 ? 'Stellar Testnet' : t('离线实验', 'Local demo')}
+              {record || page >= 2 ? 'Stellar Testnet' : t('离线实验', 'Local demo')}
             </button>
             <button
               className="lang"
@@ -689,22 +706,46 @@ function App({ en, change }) {
         )}
         {page === 1 && <Ledger {...{ round, cfg, record, go, commitment }} show={(i) => detail(i)} />}
         {page === 2 && <Screen lab={lab} />}
-        {page === 3 && <Evidence start={start} initial={which < 4 ? which : 0} />}
+        {page === 3 && (
+          <Evidence
+            start={start}
+            initial={which < 4 ? which : 0}
+            openOracle={() => {
+              setSource('settled')
+              showPage(4)
+            }}
+          />
+        )}
+        {page === 4 && (
+          <Oracle
+            key={source}
+            {...{ source, setSource, expanded, expand, focus }}
+            watch={() => open({ name: 'film', play: true })}
+            stress={() => {
+              switchTo(2)
+              showPage(0)
+            }}
+          />
+        )}
         <footer className="fineprint">
           <span>
-            {t(
-              '主屏行情与城市为示例 · 仅用测试币',
-              'Illustrative globe prices and locations · Test tokens only',
-            )}
+            {page === 4
+              ? t('模拟头寸与示意城市 · 仅用测试币', 'Simulated positions and locations · Test XLM only')
+              : t(
+                  '压力测试使用模拟行情 · 仅用测试币',
+                  'Stress tests use simulated prices · Test tokens only',
+                )}
           </span>
-          <button className="broadcast" onClick={() => open({ name: 'live' })}>
-            <Radio size={14} />
-            {session.busy
-              ? t('测试网运行中', 'Testnet in progress') + ' · ' + session.step.done
-              : live
-                ? t('本次测试网回执', 'New Testnet receipts')
-                : t('新建测试网演示', 'Run on Testnet')}
-          </button>
+          {page !== 4 && (
+            <button className="broadcast" onClick={() => open({ name: 'live' })}>
+              <Radio size={14} />
+              {session.busy
+                ? t('测试网运行中', 'Testnet in progress') + ' · ' + session.step.done
+                : live
+                  ? t('本次测试网回执', 'New Testnet receipts')
+                  : t('运行测试网压力测试', 'Run stress test on Testnet')}
+            </button>
+          )}
           <a
             className="source-link"
             href="https://github.com/UnitTurn/orbit-clearing"
@@ -713,10 +754,16 @@ function App({ en, change }) {
           >
             <CodeXml size={14} /> GitHub
           </a>
-          <button onClick={() => open({ name: 'rules' })}>
-            {t('规则与风险', 'Rules & risk')}
-            <Info size={13} />
-          </button>
+          {page === 4 ? (
+            <button onClick={() => showPage(0)}>
+              {t('进入压力测试', 'Open stress tests')} <ArrowRight size={14} />
+            </button>
+          ) : (
+            <button onClick={() => open({ name: 'rules' })}>
+              {t('规则与风险', 'Rules & risk')}
+              <Info size={13} />
+            </button>
+          )}
         </footer>
       </div>
       {dialog?.name === 'lab' && <Lab initial={cfg} exit={exit} accept={accept} />}
@@ -724,8 +771,9 @@ function App({ en, change }) {
         <Walkthrough
           exit={exit}
           playOnOpen={dialog.play}
-          jump={(view, scenario, step) => {
+          jump={(view, scenario, step, oracleTab) => {
             exit()
+            if (view === 4) setSource(oracleTab === 'settled' ? 'settled' : 'example')
             choose(scenario)
             setPos(step)
             showPage(view)

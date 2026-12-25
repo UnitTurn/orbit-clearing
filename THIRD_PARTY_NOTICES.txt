@@ -1,3 +1,5 @@
+BTC/USD observations · Reflector External CEX & DEX Pulse, Stellar Testnet · https://reflector.network/docs
+
 Map data · Natural Earth, 1:110m land, public domain
 
 Market sample · Polymarket Gamma and Data API v2, December 21, 2026 UTC

@@ -8,7 +8,9 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "testnet": "node scripts/testnet.mjs"
+    "testnet": "node scripts/testnet.mjs",
+    "reflector": "node scripts/reflector/run.mjs",
+    "review": "node scripts/review.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0",

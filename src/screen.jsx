@@ -96,7 +96,7 @@ export function Screen() {
     <div className="document risk">
       <div className="doc-heading">
         <div>
-          <h1>{t('风险筛查', 'Strategy screening')}</h1>
+          <h1>{t('链下风险筛查', 'Off-chain risk screen')}</h1>
           <p>
             Polymarket · BTC 15m · 2026-12-21 UTC ·{' '}
             {t('连续 96 个市场，独立历史回测', '96 consecutive markets, standalone paper backtest')}

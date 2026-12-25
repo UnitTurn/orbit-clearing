@@ -1,108 +1,98 @@
-# Orbit · Scheduled profit sharing on Stellar
+# Orbit · Programmable collateral on Stellar
 
-**[Open live demo](https://unitturn.github.io/orbit-clearing/?lang=en)**　·　[Watch the 96-second walkthrough](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)　·　[中文演示](https://unitturn.github.io/orbit-clearing/?lang=zh)
+**[Try Orbit](https://unitturn.github.io/orbit-clearing/?lang=en)**　·　[Inspect the Testnet rounds](https://unitturn.github.io/orbit-clearing/?lang=en&view=oracle&source=settled)　·　[Watch the 96-second demo](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)　·　[中文说明](README.zh-CN.md)
 
-What happens if a strategy makes 80 XLM in week one and nothing in week two? The second payout can be **20 XLM or zero**. Compare [the two agreements side by side](https://unitturn.github.io/orbit-clearing/?lang=en&view=ledger) and look at P02.
+**The strategy broke even. Why did its backers lose money?** A team pays out early profit. A later loss erases the gain, but the payments are final. If the agreement protects principal, the backers may have to replace money already distributed. Orbit lets a treasury, a strategist and two backers compare that cost before anyone signs.
 
-[![See how a 30 percent treasury share works with weighted collateral](docs/cover.jpg)](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)
-
-A treasury, a strategist and two backers agree in advance on the timing of payouts and who bears losses. A Soroban contract escrows Testnet XLM, computes each payout and settles the collateral. Inspect [the two-win risk screen](https://unitturn.github.io/orbit-clearing/?lang=en&view=risk), [the price-gap settlement](https://unitturn.github.io/orbit-clearing/?lang=en&case=gap) or [the on-chain evidence](https://unitturn.github.io/orbit-clearing/?lang=en&view=evidence).
-
-[中文说明](README.zh-CN.md) · [Contract on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CBDKZ2PXQ4PESFKZVKLSPSHJQMFCLWZTRVTNJUYIDOUZZZEJCFF6WHIY) · [First payout](https://stellar.expert/explorer/testnet/tx/710aad4bd1b23d7de7ada172be947fc19c7f840b3f7271fbeca05f19ecdbae8e)
+[![Orbit compares collateral costs and the net result for two backers](docs/cover.jpg)](https://unitturn.github.io/orbit-clearing/?lang=en&watch=1)
 
 ## How to run
 
-Open **dist/Orbit.html** in Chrome or Edge. All four replays, the contract math, maps, fonts, market sample and archived receipts are embedded. The video is a separate file in **docs/**. The first visit uses Chinese for Chinese browsers and English otherwise. The top-right switch remembers your selection when storage is available. The link parameters `?lang=en` and `?lang=zh` take priority.
-
-For a local server, use Node.js 22.12 or later. The following command requires no installation of dependencies.
+Open **[the English demo](https://unitturn.github.io/orbit-clearing/?lang=en)** or double-click `dist/Orbit.html` in a current Chrome or Edge. No wallet, API key, login or installation is needed. The app includes the calculation WASM, observations and archived receipts. The video is a separate file in `docs/`. To serve the prebuilt app locally, use Node.js 22.12 or newer in the repository root.
 
 ```sh
 npm start
 ```
 
-Open [the English app](http://127.0.0.1:4173/?lang=en) or [the Chinese app](http://127.0.0.1:4173/?lang=zh). PORT is optional and defaults to 4173. The local server serves the app and its walkthrough assets. There is no wallet, private key, API credential or configuration file to provide.
+Visit [localhost in English](http://127.0.0.1:4173/?lang=en) or [中文](http://127.0.0.1:4173/?lang=zh). The optional `PORT` variable defaults to 4173. Explicit language links override the remembered preference and browser locale. The read-only price panel uses Testnet RPC when served over HTTP(S). The saved examples work without a connection.
+
+**Want a different price path?** Choose **Replay 15m** beside the BTC/USD feed. The app requests four consecutive prices with unsigned Testnet RPC calls. It runs the same math locally on the latest available 15-minute window and can export the result. Missing, stale or misaligned readings stop the preview. No fresh settlement is submitted.
 
 ### A two-minute review
 
-1. Open **Risk lab**. A low-price rule won just 2 of 30 paper trades on the sample day, yet its paper P&L was positive. Check its drawdown, concentration and loss streak. Change slippage to see how fragile this is.
-2. Open **Orbit** and select **Recurring**. Jump to P02. The price was flat after an 80 XLM gain. Half the retained 40 pays another 20. Switch to **High-water mark** on the same period. The first payout was 80, so the second is zero.
-3. Inspect the **Ledger**. Pick a row or a moving route on the globe. **Check archive** compares the source signature, transaction hash, execution result and transfers against the selected receipt. **Check RPC** obtains the transaction independently from the network while it remains available.
-4. Select **Price gap** and **Close**. Losing 140 consumes the full 100 collateral. The treasury gets 960 of its 1,000 back. In **Drawdown stop**, compare the outstanding principal gap with the earlier distributions.
-5. Try **New simulation**. Change the deposit weights, cadence, payout rule and sample quotes. Switch on the oversize order or tamper test. A blocked packet never becomes an active local round.
-6. To create an optional public example, choose **Run on Testnet** in the footer and review the disclosure before confirming. Keep the tab open. The browser generates temporary accounts, obtains test tokens, deploys the bundled WASM and checks the settlement against the offline engine. Export the receipts before refreshing. Testnet broadcasts require internet, Web Crypto, Friendbot availability and a current browser. Only demonstration parameters are accepted.
+1. **[Compare the break-even example](https://unitturn.github.io/orbit-clearing/?lang=en&view=oracle&source=example).** Simulated positions return +40, −60 and +20 test XLM. Switch from Recurring to High-water to At close. Collateral used is 20, 40 or zero. Select **Review all five balances** to see why backers A and B together lose 5.23, 10.46 or zero after counting their earlier receipts. This is a local illustration using historical Reflector quotes.
+2. **Change only the payout rate.** The first two agreements change both the trigger and the proportion distributed. Use the slider below the table to hold the recurring trigger fixed. Under **Check a claim**, enter a proposed deduction and export a reconciliation. The local comparison cannot move money or freeze a dispute.
+3. **[Inspect the separate Testnet pair](https://unitturn.github.io/orbit-clearing/?lang=en&view=oracle&source=settled).** Choose a leg, then **Inspect receipt**. Compare the exact prices with the simulated payoff. **Check archive** tests the signed request and recorded events locally. **Check RPC** queries the ledger while the record is retained. Inspect the final release separately from the earlier payouts.
+4. **[Stress a gap](https://unitturn.github.io/orbit-clearing/?lang=en&case=gap).** A 140 loss exhausts the 100 bond. The treasury recovers 960 of 1,000. Try a different agreement in **New simulation** or change the assumed slippage in the independent [Risk lab](https://unitturn.github.io/orbit-clearing/?lang=en&view=risk).
 
-## What runs on Stellar
+## Stellar Testnet evidence
 
-Primary Testnet contract
+### V2 · Scheduled oracle settlement
 
-```text
-CBDKZ2PXQ4PESFKZVKLSPSHJQMFCLWZTRVTNJUYIDOUZZZEJCFF6WHIY
-```
+[Orbit V2](https://stellar.expert/explorer/testnet/contract/CCQJIDYNZBMIDFXNDSKM5V3EEBT2VDQM3KWM62JVLT2ANUSZRWPH4OCF) uses the [Reflector External CEX & DEX Pulse feed](https://reflector.network/oracles/testnet/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63) and the native Stellar Asset Contract. The parties funded two rounds of 1,200 test XLM each before the first observation. Both locked the same schedule. Each successful advance fetched the required BTC/USD data on-chain, applied the signed rules and made any due transfers in one Soroban invocation.
 
-| Evidence | What to inspect |
-|---|---|
-| [Deploy](https://stellar.expert/explorer/testnet/tx/59a7c4a807bc3f3333a95dd3a3875dd0db700c1408a3d66376455d267613278d) | Constructor binds five role addresses and the native asset contract. |
-| [Open](https://stellar.expert/explorer/testnet/tx/808cb27fa7dbaac4ef92495b595f49d832d1c053447bd22c3e11605e2b9f8a84) | The strategist commits the terms and prices. |
-| [Fund](https://stellar.expert/explorer/testnet/tx/2999bad0d259b44dc2c837e4f383384523ec2d98a514cb6270e50d33ef275cc5) | The fifth deposit finishes escrow funding. |
-| [Recurring P01](https://stellar.expert/explorer/testnet/tx/710aad4bd1b23d7de7ada172be947fc19c7f840b3f7271fbeca05f19ecdbae8e) | One contract invocation distributes 12, 6.4615385, 12.9230769 and 8.6153846 test XLM. |
-| [Recurring P02](https://stellar.expert/explorer/testnet/tx/e26d2f45d6a585c513b7b5c3ffef04424a012167049e3c667ab77f82e5a13506) · [High-water P02](https://stellar.expert/explorer/testnet/tx/82c8763468b2b117890296c18d5bf57de41bd591fd6d1c1cad6a40826ffabd5e) | Same price, 20 versus 0. |
-| [Price gap](https://stellar.expert/explorer/testnet/tx/7262b00848aeeaec643d100ef025906a13da345f0700fd59de3f05a50f5ca076) | The treasury absorbs 40 after collateral. |
-| [Drawdown](https://stellar.expert/explorer/testnet/tx/935aad99db653210596116a203433581558e56021b1acabf2e079a7b8924030c) | A partial collateral call returns unused deposits. |
-| [Separate in-browser run](https://stellar.expert/explorer/testnet/tx/b74d1d15f21a91e6b9e53d20220f5783b99e0232041c9fda0d16c20ea226c0ef) | Independent deployment, funded and settled in the browser. |
+Real external quotes determine simulated outcomes. The contract never buys BTC, executes an exchange order or reads a trader's account. The separate read-only feed widget cannot change the archived rounds.
 
-The [session manifest](evidence/run-1798178086064/session.json) covers 46 transactions across four rounds. [Raw public XDR receipts](evidence/run-1798178086064/receipts.json) contain the transaction envelopes, results, metadata and events. [The browser export](evidence/browser-session.json) covers 12 additional transactions on a second contract. Testnet can reset and RPC history expires. The archive supports offline replay. Independent ledger verification requires a live provider or an archive that still retains the transaction.
+On 25 December 2026, 07:45–08:00 UTC, the two funded agreements observed the same 3 legs. Amounts below are in test XLM, excluding network fees.
 
-## Settlement mechanics
+| Rule | Trading P&L | Paid early | Profit at close | Bond used | A + B net | Treasury net |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recurring | 100.00 | 75.00 | 25.00 | 0.00 | 53.846154 | 30.00 |
+| High-water | 100.00 | 100.00 | 0.00 | 0.00 | 53.8461538 | 30.00 |
 
-The treasury deposits 1,000 test XLM. The strategist and two backers lock 100 in total. A simulated counterparty deposits 100 to cover the largest possible upside. The reference position costs 0.60 per unit, with no more than 250 units. The contract aggregates both same-direction orders before applying the 15% limit. A price of 1.00 yields a maximum gain of 100. All terms are public and fixed at registration.
+Prices rose in all three intervals. Recurring paid 20, 30 and 25 before a further 25 at close. High-water paid 40, 40 and 20. Both rounds locked 100 test XLM of collateral. Neither drew on it. The counterparty funded the full 100 gain. Timing changed the per-payment rounding by a few stroops, as the table shows. The separate break-even example illustrates a reversal.
 
-At period t let G be the current cumulative trading profit before distributions, H the largest previous value of G including zero, and D the sum already paid. Available profit is max(0, G − D).
+| Testnet transaction | What to check |
+| --- | --- |
+| [Deploy](https://stellar.expert/explorer/testnet/tx/96d5e9a1935648305184a1dfe7aa40dcbd2ac284a979b5b99ace022a29e5c5e6) | Fixed participants and Testnet XLM asset. |
+| [Recurring agreement](https://stellar.expert/explorer/testnet/tx/6ba7ab76226f8e644cdef3c051eee099892a3bb5cdaa6482a7a8088233d2ce28) · [High-water agreement](https://stellar.expert/explorer/testnet/tx/696edcd4402c3ead242f4926f9e6359c1681d5af172a8d555baf252aaf0aced7) | Signed before the first quote. Distinct digests bind the two schedules and roles. |
+| [First 20](https://stellar.expert/explorer/testnet/tx/b406bae77e00966a623b137c927427d5eb5af336ba1bedf7a92060c51ee31274) · [First 40](https://stellar.expert/explorer/testnet/tx/94dd1efaea3fa8e9fbeca9d7da6493a15d30cb509fb9c083d98a9196cbac05cc) | `observed` contains two oracle timestamps and integer USD prices. `dividend` records gross P&L, peak, amount paid and stop state. |
+| [Recurring release](https://stellar.expert/explorer/testnet/tx/32433166dba28d6cdb75a09d1aa10ccbc3500c96c3fd84741efccc282c927960) · [High-water release](https://stellar.expert/explorer/testnet/tx/bb01a9ebb435efedb31de4e73bbb475f4a6f6751e7c65aa64f4b58723e83bc56) | The five amounts include unused deposits and any remaining profit. |
 
-- **Recurring** pays the agreed fraction of that balance. The default is 50% every seven simulated days.
-- **High-water** pays only max(0, G − H), capped by available profit.
-- **Allocation** gives the treasury exactly 30%. The remaining 70% follows the locked collateral. By default the strategist contributes 20 with a 1.20× weight. A contributes 48 and B contributes 32. Their relative weights are 24, 48 and 32. There is no separate strategy fee. Deposits cannot change mid-round.
-- **Stop** compares pre-distribution equity to its peak. At 10% drawdown the contract freezes the position at that observation. A stop cannot guarantee execution at the threshold.
-- **Close** splits outstanding positive profit, then returns principal and remaining collateral. A shortfall of max(0, D − G) uses at most 100 of collateral. The treasury absorbs any excess. Losses follow actual deposits with no multiplier. The optional first-loss setting applies the strategist's bond before the others.
-- **No clawback** means earlier distributions remain paid. In the drawdown example, +70 triggered a 35 payout. Later G is −40, so the bond covers 75. The treasury retains the 10.50 it earned earlier. Backers bear timing risk. This is an explicit demo term to evaluate with participants.
+[Session manifest](evidence/reflector-v2/session.json) · [Archived XDR](evidence/reflector-v2/receipts.json) · [Soroban oracle module](contract/src/oracle.rs) · [Independent browser replay](scripts/reflector/replay.mjs) · [Receipt checks](src/ref-receipt.mjs)
 
-The contract uses integers in stroops. Intermediate payout bases round down to 0.0001 XLM. Undistributed fractions stay in the vault. Largest-remainder allocation distributes the indivisible stroops, with ties resolved by slot order. Network fees sit outside the 1,200 test XLM principal, collateral and reserve.
+### What each party agrees to
 
-## Trust and scope
+- A treasury deposits 1,000 test XLM. The strategist and backers deposit 20, 48 and 32. A simulated counterparty puts up 100. The agreements pay the treasury 30% and split 70% using weights of 24, 48 and 32. Losses use actual deposits.
+- The three simulated UP positions contain 100, 100 and 50 units. Each costs 0.60 and pays 1 on a rise, 0 on a fall or 0.60 on a tie. This bounds the combined cost at 150 and the maximum gain at 100. A tie can still distribute prior retained earnings. A 10% observed drawdown stops later legs. There is no guarantee of execution at that threshold.
+- Recurring pays 50% of remaining profit at each observation. High-water pays 100% of new gains above the prior peak. Final payouts stand. The bond covers the lesser of 100 and the positive difference between prior payouts and final P&L. The treasury absorbs any further gap. At close is a local counterfactual.
+- The [SEP-40](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0040.md) feed used 1-of-1 signing on Testnet and retained about 21.3 hours of history at sampling. Each observation uses the scheduled timestamp, never the caller's choice of price. An external caller must advance the contract. If an endpoint is missed by one hour, expiry can settle only the completed prefix. This can also happen if no one calls the contract.
 
-The contract is a bounded settlement prototype. It accepts a fixed, public quote path with 1 to 24 observations. The interactive editor supports up to 12. It recomputes profit from those observations, so a caller cannot simply supply an arbitrary profit during settlement. This does not establish the origin of prices or prove any external strategy was executed. No actual exchange orders, real funds, bridges, arbitrary source-code execution or production underwriting are involved. City labels are visual proxies.
+### V1 · Deterministic stress tests
 
-The local AES-GCM and RSA-OAEP example demonstrates authenticated delivery of a small parameter packet to an ephemeral recipient. The recipient can decrypt it. The reference contract receives public terms and verifies their SHA-256 digest. Never put secrets or proprietary signals in a demo. Each activation requires all deposits. A partially funded round may be refunded after one hour. Settlement needs an explicit caller. The UI and CLI advance it at the agreed times, compressing a simulated day to one second. The keys exist only during the run. A refresh or provider outage can interrupt it.
+The [V1 contract](https://stellar.expert/explorer/testnet/contract/CBDKZ2PXQ4PESFKZVKLSPSHJQMFCLWZTRVTNJUYIDOUZZZEJCFF6WHIY) locks a public example price path at registration. The [46-transaction session](evidence/run-1798178086064/session.json), [XDR archive](evidence/run-1798178086064/receipts.json) and [independent browser run](evidence/browser-session.json) cover the original demonstrations. Inspect [four recipients in one payout](https://stellar.expert/explorer/testnet/tx/710aad4bd1b23d7de7ada172be947fc19c7f840b3f7271fbeca05f19ecdbae8e), [a gap](https://stellar.expert/explorer/testnet/tx/7262b00848aeeaec643d100ef025906a13da345f0700fd59de3f05a50f5ca076) or [a partial collateral call](https://stellar.expert/explorer/testnet/tx/935aad99db653210596116a203433581558e56021b1acabf2e079a7b8924030c). Only the stress-test editor lets you change the prices, profit weight, payment cadence and loss priority. Its optional browser broadcast deploys a fresh V1 instance with temporary keys. A simulated day takes one second.
 
-**Risk lab** is a separate off-chain risk screen. It uses a fixed day of 96 consecutive BTC 15-minute markets from [Polymarket Gamma](https://docs.polymarket.com/market-data/discover-markets) and [Data API v2](https://data-api.polymarket.com/v2/openapi.json). The input is the Up outcome price at a minute boundary from minute 1 through 13. The first quote inside the selected band is the entry. Use an assumed 1¢ adverse move and a 1% assumed cost by default. Each position uses 1% of the initial 1,000 balance and settles at the public result. No order-book depth, queue position or realistic exchange fee model is inferred. The reported P&L is hypothetical and the day is not representative. This historical screen never provides prices for contract settlement.
+## Build, replay and test
 
-## Rebuild and test
+With Node.js 22.12+ and the repository's bundled WASM files, run the following commands. The review command is offline once dependencies are installed. It replays the pair using the Rust kernel and checks selected agreement, observation and close receipts. Offline consistency cannot prove ledger inclusion independently. Testnet resets and RPC retention can affect online lookups.
 
 ```sh
 npm ci
+npm run review
 npm test
 npm run build
 npm start
 ```
 
-Bundled wasm files let the frontend build without Rust. The [Rust settlement kernel](contract/src/math.rs) is compiled into both the browser module and the Soroban contract. To rebuild those modules, install Rust stable, the wasm32v1-none target and Stellar CLI 30.1 or compatible. Versions used for this demo were Rust 1.101.0, Soroban SDK 30.1.0 and Node 22.17.0.
+The contract and the browser share [integer settlement math](contract/src/math.rs). To test Rust and rebuild V2, use Rust stable, the wasm32v1-none target and Stellar CLI 30.1. The Windows helper is [build.ps1](scripts/reflector/build.ps1). The original [V1 helper](scripts/build-contract.ps1) also builds the standalone browser kernel.
 
 ```sh
 rustup target add wasm32v1-none
 cd contract
 cargo test --locked --lib
-rustc browser.rs --edition 2021 --crate-type cdylib --target wasm32v1-none -C opt-level=s -C overflow-checks=yes -C panic=abort -C strip=symbols -o ../wasm/settlement.wasm
-stellar contract build --locked --out-dir ../wasm
-cd ..
-npm run build
+stellar contract build --locked --features reflector --out-dir target/reflector-only
 ```
 
-Windows users can also run `./scripts/build-contract.ps1` from PowerShell, then `npm run build`. The SDK uses Testnet protocol 30. The CLI driver is opt-in. `npm run testnet -- --broadcast` creates new public transactions and writes a new evidence directory. No personal credentials or mainnet endpoint are accepted. The existing recorded demo stays available without sending any transactions.
+The V2 build outputs `contract/target/reflector-only/orbit_vault.wasm`. The driver reads `wasm/orbit_ref_v2.wasm` in the repository root. Copy the new V2 artifact there if intentionally testing a new build. Keep V1 and V2 binaries separate. The archived receipts refer to the deployed artifacts.
 
-## Source map
+### Optional network actions
 
-- [Contract](contract/src/lib.rs) and [tests](contract/src/test.rs). The ten-byte terms header contains version, mode, take rate, creator weight in percent, cadence, two order sizes, strategist stake, A stake and loss priority. Remaining bytes are quotes in cents. B contributes the balance of 100.
-- [Browser and CLI network driver](src/public-run.mjs), [offline adapter](src/engine.mjs) and [receipt test](tests/orbit.test.mjs).
-- [Risk analysis](src/risk.mjs) and [sample collector](scripts/market-sample.mjs). Data providers may shorten historical retention. Use the included snapshot for reproducibility.
-- [Globe renderer](src/planet.mjs), [Natural Earth public-domain land geometry](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) and [third-party licenses](THIRD_PARTY_NOTICES.txt).
+Read the [runner](scripts/reflector/run.mjs) before broadcasting. From the repository root, `node scripts/reflector/status.mjs` prints the local archive. Adding `--live` queries the public RPC without signing. **Only for a fresh public Testnet demonstration**, `npm run reflector -- --broadcast` uses temporary accounts and Friendbot, publishes the agreement and sends test XLM. It creates a separate timestamped evidence directory. Allow roughly 20–30 minutes depending on the schedule, early stopping and provider delays. Do not run concurrent drivers on one session. The V1 equivalent is `npm run testnet -- --broadcast`. Neither driver accepts production keys. Browser broadcasts can be interrupted by a refresh.
 
-The software is an unaudited hackathon demonstration. No ongoing service or deposit recovery is promised.
+## Scope and next steps
+
+[Architecture, accounting and production boundaries](ARCHITECTURE.md) explain the five-party balances, permissions, oracle failure modes and the external-venue proposal. Private execution, actual third-party trading, bridging and on-chain arbitration are outside this prototype. All contract terms are public. Do not supply credentials or proprietary signals.
+
+The [off-chain screen](src/risk.mjs) examines [96 historical markets](assets/sample.json) from [Polymarket](https://docs.polymarket.com/market-data/discover-markets) on a single day. It uses assumed entry fills and costs and excludes market depth and queue priority. It cannot establish profitability and never supplies prices to either contract.
+
+This hackathon project is experimental. No production security, custody service or user adoption is claimed. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)

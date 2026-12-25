@@ -1,27 +1,45 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Download, ArrowRight, Film } from 'lucide-react'
 import { useT, Modal } from './view.jsx'
+import { enCaptions, zhCaptions } from 'orbit-data'
 
 const assets =
   location.protocol === 'file:' && /\/dist\/[^/]*$/i.test(location.pathname) ? '../docs/' : './'
+const revision = location.protocol === 'file:' ? '' : '?v=reflector-2'
+
+// Every chapter spans 576 frames at 30 fps. The text tracks live in the HTML
+// bundle so a local replay need not load a separate VTT from a file: origin.
+const chapterLength = 576 / 30
+function useCaptions() {
+  const [tracks, setTracks] = useState(null)
+  useEffect(() => {
+    const sources = [zhCaptions, enCaptions].map((vtt) =>
+      URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' })),
+    )
+    setTracks(sources)
+    return () => sources.forEach((src) => URL.revokeObjectURL(src))
+  }, [])
+  return tracks
+}
 
 export function Walkthrough({ exit, playOnOpen, jump }) {
   const t = useT()
   const player = useRef(null)
   const [current, select] = useState(0)
   const [missing, fail] = useState(false)
+  const tracks = useCaptions()
   const chapters = [
-    [t('风险筛查', 'Risk screen'), 2, 0, 3],
-    [t('出资权重', 'Collateral'), 0, 0, 1],
-    [t('定期分成', 'Payouts'), 1, 0, 4],
+    [t('盈亏打平', 'Break-even'), 4, 0, 3, 'example'],
+    [t('谁来补足', 'Who pays?'), 4, 0, 3, 'example'],
+    [t('预言机结算', 'Oracle'), 4, 0, 3, 'settled'],
     [t('跳空赔付', 'Price gap'), 0, 2, 4],
     [t('链上凭证', 'Receipts'), 3, 0, 3],
   ]
-  const movie = assets + 'Orbit-demo.mp4'
+  const movie = assets + 'Orbit-demo.mp4' + revision
   function seek(i) {
     const video = player.current
     if (!video) return
-    video.currentTime = i * 19.2
+    video.currentTime = i * chapterLength
     select(i)
     video.play().catch(() => {})
   }
@@ -39,7 +57,7 @@ export function Walkthrough({ exit, playOnOpen, jump }) {
             </p>
             <a
               className="ext"
-              href="https://unitturn.github.io/orbit-clearing/?watch=1"
+              href={'https://unitturn.github.io/orbit-clearing/?watch=1&lang=' + t('zh', 'en')}
               rel="noreferrer"
               target="_blank"
             >
@@ -54,19 +72,20 @@ export function Walkthrough({ exit, playOnOpen, jump }) {
             playsInline
             autoPlay={!!playOnOpen}
             preload="metadata"
-            poster={assets + 'cover.jpg'}
+            poster={assets + 'cover.jpg' + revision}
             src={movie}
             onError={() => fail(true)}
-            onTimeUpdate={(e) => select(Math.min(4, Math.floor(e.currentTarget.currentTime / 19.2)))}
+            onTimeUpdate={(e) =>
+              select(Math.min(chapters.length - 1, Math.floor(e.currentTarget.currentTime / chapterLength)))
+            }
           >
-            <track
-              kind="subtitles"
-              src={assets + 'zh.vtt'}
-              srcLang="zh"
-              label="中文"
-              default={t(true, false)}
-            />
-            <track kind="captions" src={assets + 'en.vtt'} srcLang="en" label="English" />
+            {/* No captions are burned in. Enable one selectable track at a time. */}
+            {tracks && (
+              <>
+                <track kind="subtitles" src={tracks[0]} srcLang="zh" label="中文" default={t(true, false)} />
+                <track kind="captions" src={tracks[1]} srcLang="en" label="English" default={t(false, true)} />
+              </>
+            )}
           </video>
         )}
         <div className="chapters">

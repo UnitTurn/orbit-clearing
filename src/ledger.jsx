@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { inspectReceipt } from './receipt.mjs'
+import { refBook } from 'orbit-data'
+import { ProofPicker } from './oracle-proof.jsx'
 import {
   Download,
   Box,
@@ -361,7 +363,7 @@ export function Ledger({ round, cfg, record, show, go, commitment }) {
     <section className="document">
       <div className="doc-heading">
         <div>
-          <h1>{t('分润账本', 'Settlement ledger')}</h1>
+          <h1>{t('压力测试分润账本', 'Stress test ledger')}</h1>
           <p>
             {t(
               '下表覆盖整轮交易，金额单位为 XLM。点击任一期查看详细资金去向。',
@@ -515,9 +517,10 @@ export function Ledger({ round, cfg, record, show, go, commitment }) {
   )
 }
 
-export function Evidence({ start, initial = 0 }) {
+export function Evidence({ start, initial = 0, openOracle }) {
   const t = useT(),
     [choice, pick] = useState(initial)
+  const [selected, select] = useState(null)
   const group = book.rounds[choice]
   const txs = group?.txs || book.setup
   const total = book.setup.length + book.rounds.reduce((n, r) => n + r.txs.length, 0)
@@ -528,28 +531,82 @@ export function Evidence({ start, initial = 0 }) {
           <h1>{t('链上凭证', 'Testnet evidence')}</h1>
           <p>
             {t(
-              '一次性测试账户完成 ' + total + ' 笔交易。这里只有公开测试网的记录，未包含离线实验。',
-              total +
-                ' confirmed transactions using ephemeral accounts. Local simulations are excluded.',
+              '下方记录使用临时测试账户。离线算例及实时只读报价不计入交易。',
+              'These receipts use temporary accounts. Local examples and read-only prices are excluded.',
             )}
           </p>
         </div>
-        <button className="outline" onClick={() => download('Orbit-testnet.json', book)}>
-          <Download size={16} />
-          {t('导出记录', 'Export log')}
-        </button>
+        {refBook && (
+          <button className="outline" onClick={() => download('Orbit-reflector.json', refBook)}>
+            <Download size={16} />
+            {t('导出 V2 记录', 'Export V2 log')}
+          </button>
+        )}
       </div>
+      {refBook && (
+        <section className="panel spaced op-evidence-panel">
+          <div className="op-pair">
+            <h2>
+              <ShieldCheck size={18} /> V2 · Reflector BTC/USD
+              <span className="tag">
+                {refBook.setup.length + refBook.rounds.reduce((a, r) => a + r.txs.length, 0)} TX
+              </span>
+            </h2>
+            <button className="op-link" onClick={openOracle}>
+              {t('对照两轮', 'Compare rounds')} <ArrowRight size={14} />
+            </button>
+          </div>
+          <div className="hashline">
+            <code>{refBook.contract}</code>
+            <CopyBtn value={refBook.contract} />
+          </div>
+          <p>
+            {t(
+              '两份协议在行情形成前签署。合约逐段读取指定时间的报价，仓位为模拟。测试网预言机取样时为 1-of-1 签名，保留约 21.3 小时。点击任一轮查看交易。',
+              'Both agreements predate the observations. Soroban read scheduled prices for simulated positions. This Testnet feed was 1-of-1 with about 21.3 hours of price history at sampling. Choose a round to inspect a transaction.',
+            )}
+          </p>
+          <div className="op-tools">
+            {refBook.rounds.map((r) => (
+              <button key={r.id} onClick={() => select(r)}>
+                <ScanLine size={15} /> #{r.id} ·{' '}
+                {r.mode ? t('新增盈利', 'High-water') : t('持续分成', 'Recurring')} · {r.txs.length} TX
+              </button>
+            ))}
+            <Ext href={txURL(refBook.setup.find((tx) => tx.name === 'deploy').hash)}>
+              {t('部署交易', 'Deployment')}
+            </Ext>
+          </div>
+        </section>
+      )}
+      {selected && (
+        <Modal
+          title={'V2 · #' + selected.id + ' · ' + t('交易回执', 'Testnet receipt')}
+          exit={() => select(null)}
+          wide
+        >
+          <div className="modal-scroll pad op-inspect">
+            <ProofPicker round={selected} initial={selected.txs.find((row) => row.name === 'tick_ref')} />
+          </div>
+        </Modal>
+      )}
       <div className="panel contract-card">
         <div>
           <h3>
-            <Box size={17} /> OrbitVault　<span className="tag">Stellar Testnet</span>
+            <Box size={17} /> V1 · {t('压力测试', 'Stress tests')} <span className="tag">{total} TX</span>
           </h3>
           <div className="hashline">
             <code>{book.contract}</code>
             <CopyBtn value={book.contract} />
           </div>
         </div>
-        <Ext href={contractURL}>{t('合约浏览器', 'Contract explorer')}</Ext>
+        <div className="op-tools">
+          <button onClick={() => download('Orbit-testnet.json', book)}>
+            <Download size={15} />
+            {t('导出 V1 记录', 'Export V1 log')}
+          </button>
+          <Ext href={contractURL}>{t('合约浏览器', 'Contract explorer')}</Ext>
+        </div>
       </div>
       <div className="chain-grid">
         <aside className="panel spaced groups">

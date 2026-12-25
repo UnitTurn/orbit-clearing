@@ -1,61 +1,61 @@
 WEBVTT
 
-00:00.450 --> 00:04.850
-Would you back a strategy that lost twenty-eight of its thirty trades?
+00:00:00.420 --> 00:00:04.940
+The strategy broke even. Why did the backers still lose money?
 
-00:05.100 --> 00:09.300
-In our one-day backtest, it actually made a profit.
+00:00:05.660 --> 00:00:09.410
+Orbit lets you test payout rules before you put up collateral.
 
-00:09.550 --> 00:13.450
-But two long shots accounted for every gain.
+00:00:09.630 --> 00:00:14.130
+These simulated trades follow real Bitcoin prices from Reflector.
 
-00:13.800 --> 00:18.350
-Orbit flags that risk before anyone funds the strategy.
+00:00:14.340 --> 00:00:18.850
+Up forty, down sixty, up twenty. Back to zero.
 
-00:20.150 --> 00:23.350
-Now let's follow a different, simulated trade.
+00:00:19.520 --> 00:00:23.870
+Pay out half the first gain, and twenty tokens leave the vault.
 
-00:23.550 --> 00:28.300
-On Stellar Testnet, a smart contract locks the terms and the deposits.
+00:00:24.090 --> 00:00:28.400
+Pay out the whole gain at a new high, and forty leave.
 
-00:28.550 --> 00:32.299
-The treasury gets thirty percent of each payout.
+00:00:28.630 --> 00:00:32.870
+When the gain disappears, collateral covers those payments.
 
-00:32.549 --> 00:37.850
-The rest follows the deposits, with a twenty percent weight bonus for the strategist.
+00:00:33.120 --> 00:00:37.910
+After their own payouts, the two backers lose about five tokens, or ten.
 
-00:38.800 --> 00:43.300
-In week one, the strategy earns eighty test tokens.
+00:00:38.830 --> 00:00:42.650
+Now open a separate round on Stellar Testnet.
 
-00:43.550 --> 00:48.200
-Recurring mode pays out half, leaving forty in the vault.
+00:00:42.950 --> 00:00:47.480
+Five accounts lock their funds before the first price arrives.
 
-00:48.450 --> 00:52.550
-The price stays flat. Half of forty is twenty.
+00:00:47.750 --> 00:00:52.260
+The contract reads each scheduled price directly from Reflector.
 
-00:52.850 --> 00:57.050
-Switch to new highs, and the second payout is zero.
+00:00:52.500 --> 00:00:57.180
+You can check the transfers against the same calculation in your browser.
 
-00:58.250 --> 01:01.900
+00:00:58.420 --> 00:01:01.900
 What if the market jumps past the stop price?
 
-01:02.450 --> 01:07.400
+00:01:02.480 --> 00:01:07.400
 Here, a thousand tokens drop to eight hundred and sixty.
 
-01:07.700 --> 01:11.450
+00:01:07.700 --> 00:01:11.450
 The entire collateral deposit covers a hundred.
 
-01:11.800 --> 01:16.200
+00:01:11.800 --> 00:01:16.200
 The treasury gets nine sixty back and absorbs the remaining forty.
 
-01:17.150 --> 01:21.000
+00:01:17.320 --> 00:01:21.000
 Select a transfer to see its receipt on Stellar.
 
-01:21.850 --> 01:25.900
+00:01:21.910 --> 00:01:25.900
 Four accounts received the first payout in one transaction.
 
-01:26.250 --> 01:30.900
+00:01:26.250 --> 00:01:30.900
 You can replay it offline, or change the terms and run it again.
 
-01:31.250 --> 01:35.300
+00:01:31.250 --> 00:01:35.300
 A fresh test account lets you try it without connecting a wallet.

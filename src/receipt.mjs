@@ -28,6 +28,7 @@ export function inspectReceipt(tx, raw, deployment) {
   const op = envelope.operations[0]
   const categories = ['open', 'fund', 'tick', 'close', 'refund']
   if (!categories.includes(tx.name)) {
+    check(['createAccounts', 'upload', 'deploy'].includes(tx.name))
     if (tx.name === 'deploy') check(scValToNative(parsed.value.sorobanMeta.returnValue) === contract)
     if (tx.name === 'upload')
       check(hex(scValToNative(parsed.value.sorobanMeta.returnValue)) === deployment.wasmHash)
@@ -40,6 +41,8 @@ export function inspectReceipt(tx, raw, deployment) {
   check(Address.fromScAddress(call.contractAddress).toString() === contract)
   check(new TextDecoder().decode(call.functionName.bytes) === tx.name)
   const id = scValToNative(call.args[0])
+  const selectedRound = deployment.rounds?.find(r => r.txs.some(x => x.hash === tx.hash)) ?? deployment
+  check(selectedRound.id === id)
   const events = parsed.value.operations[0].events
   const vaultEvent = events.find(
     (event) => event.contractId && StrKey.encodeContract(event.contractId.value) === contract,
