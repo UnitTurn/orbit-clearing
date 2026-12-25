@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.wasm binary
+*.mp4 binary
+*.jpg binary
+*.png binary
+dist/Orbit.html linguist-generated=true
+docs/index.html linguist-generated=true
+evidence/** linguist-generated=true
+assets/*.geojson linguist-vendored=true

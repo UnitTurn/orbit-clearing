@@ -1,0 +1,620 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "wasmHash": "d46e4bb8724d7efa776adedda8652b5d08ef5f07988f31b9cfe8c39281eedbfc",
+  "contract": "CBDKZ2PXQ4PESFKZVKLSPSHJQMFCLWZTRVTNJUYIDOUZZZEJCFF6WHIY",
+  "accounts": [
+    "GALLRTZ4FSHI6LDMT4CMV3RU4URVLO2LVXCLFCXSZVVH6NBZ46GG2WTV",
+    "GDWTINM2WPVMSLGRB27MJGAHOEGXAKJOQCK4CYMO2EJIZA7LDF4Q6WZG",
+    "GBMCK7N3G3CNXFJKIATLTKBVR6YGRBQZTAVPCNOOB62XWBWQXRLX7QOB",
+    "GAAV33JPXYJHSTFLVDWWU6BO4V2AUAYJHCDSMXGGWIIDXL3YJP3FK7AW",
+    "GB7TDWEHSRYBXWMA3N5BKVD3FNTXX2CC34X7LLUJDM3SBYCL77IGAWWY"
+  ],
+  "setup": [
+    {
+      "name": "createAccounts",
+      "hash": "b046fa5c975cd5aa431101463d21659f977ac206cd2179d5a619335218617234",
+      "ledger": 6430887,
+      "timestamp": 1798178094,
+      "eventCount": 5
+    },
+    {
+      "name": "upload",
+      "hash": "d4a139c76cd52346042743161f48cb147b92ff5a6dc7a7ef2a218edba8f201b2",
+      "ledger": 6430888,
+      "timestamp": 1798178099,
+      "eventCount": 0
+    },
+    {
+      "name": "deploy",
+      "hash": "59a7c4a807bc3f3333a95dd3a3875dd0db700c1408a3d66376455d267613278d",
+      "ledger": 6430889,
+      "timestamp": 1798178104,
+      "eventCount": 0
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "terms": {
+        "mode": 0,
+        "rate": 50,
+        "boost": 120,
+        "days": 7,
+        "order1": 125,
+        "order2": 125,
+        "stake": 20,
+        "a": 48,
+        "first": 0,
+        "quotes": [
+          92,
+          92,
+          68,
+          92,
+          100,
+          100
+        ]
+      },
+      "commitment": "d4e580b3b9a9bc130ff3138a8e52452e83b549c027949bbff4458d189f4a8608",
+      "txs": [
+        {
+          "name": "open",
+          "hash": "808cb27fa7dbaac4ef92495b595f49d832d1c053447bd22c3e11605e2b9f8a84",
+          "ledger": 6430890,
+          "timestamp": 1798178109,
+          "eventCount": 1
+        },
+        {
+          "name": "fund",
+          "hash": "18843a1adc222143833098ab57553d49f2755564e0643698d17ab2f3b15aae79",
+          "ledger": 6430891,
+          "timestamp": 1798178114,
+          "slot": 1,
+          "deposit": 200000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "ddd01806770565937849fd3fb8308b825c1904be5ae6ed6b3db7469c763a5443",
+          "ledger": 6430892,
+          "timestamp": 1798178119,
+          "slot": 2,
+          "deposit": 480000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "67454c777118156f86f422415b1f23fe1d174fc0fd9269745f05de1992427a21",
+          "ledger": 6430893,
+          "timestamp": 1798178124,
+          "slot": 3,
+          "deposit": 320000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "2243439b24f15929ba06d9e8b5954252615d070a7eacf8be84e76036df8abc08",
+          "ledger": 6430894,
+          "timestamp": 1798178129,
+          "slot": 4,
+          "deposit": 1000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "2999bad0d259b44dc2c837e4f383384523ec2d98a514cb6270e50d33ef275cc5",
+          "ledger": 6430895,
+          "timestamp": 1798178134,
+          "slot": 0,
+          "deposit": 10000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "tick",
+          "hash": "710aad4bd1b23d7de7ada172be947fc19c7f840b3f7271fbeca05f19ecdbae8e",
+          "ledger": 6430898,
+          "timestamp": 1798178149,
+          "period": 1,
+          "eventCount": 5,
+          "amounts": [
+            120000000,
+            64615385,
+            129230769,
+            86153846,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "e26d2f45d6a585c513b7b5c3ffef04424a012167049e3c667ab77f82e5a13506",
+          "ledger": 6430899,
+          "timestamp": 1798178154,
+          "period": 2,
+          "eventCount": 5,
+          "amounts": [
+            60000000,
+            32307692,
+            64615385,
+            43076923,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "cc93732f86608c59fb088e14d20435d659bb5ed472e7cb4673082e384aa0a3a3",
+          "ledger": 6430901,
+          "timestamp": 1798178164,
+          "period": 3,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "446b46adb02df53eded4494e2b6204bb6eefc3273967634ef82dff92003a0106",
+          "ledger": 6430902,
+          "timestamp": 1798178169,
+          "period": 4,
+          "eventCount": 5,
+          "amounts": [
+            30000000,
+            16153846,
+            32307692,
+            21538462,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "cf9514168d0c6b0257a4b8a2f8dd54b8e99aa26c5058e05a083df415c7a85155",
+          "ledger": 6430903,
+          "timestamp": 1798178174,
+          "period": 5,
+          "eventCount": 5,
+          "amounts": [
+            45000000,
+            24230769,
+            48461539,
+            32307692,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "05ad65f6dd09483f27fac4b5c7248e8b02bf28cf2f141cd3007cbba2f6711307",
+          "ledger": 6430905,
+          "timestamp": 1798178184,
+          "period": 6,
+          "eventCount": 5,
+          "amounts": [
+            22500000,
+            12115385,
+            24230769,
+            16153846,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "03a72b02615c7fc8ad0d1f23a4cfc705b5153662fabbb31ddb370448f5d1a56e",
+          "ledger": 6430906,
+          "timestamp": 1798178189,
+          "eventCount": 5,
+          "amounts": [
+            10022500000,
+            212115385,
+            504230769,
+            336153846,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "terms": {
+        "mode": 1,
+        "rate": 100,
+        "boost": 120,
+        "days": 7,
+        "order1": 125,
+        "order2": 125,
+        "stake": 20,
+        "a": 48,
+        "first": 0,
+        "quotes": [
+          92,
+          92,
+          68,
+          92,
+          100,
+          100
+        ]
+      },
+      "commitment": "08c99da39d18d657adb9ae8a7cd37c836d231079d5c67e9b71bc116bb9ebfdbc",
+      "txs": [
+        {
+          "name": "open",
+          "hash": "3f43b9bc7eb24d99d4cfada7186ea711a595063a06f1b42c34aa8ec135960c43",
+          "ledger": 6430907,
+          "timestamp": 1798178194,
+          "eventCount": 1
+        },
+        {
+          "name": "fund",
+          "hash": "4a926918db7192bc0c79adfbbe145111307991d185f0a5348021193fb371b523",
+          "ledger": 6430908,
+          "timestamp": 1798178199,
+          "slot": 1,
+          "deposit": 200000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "398a3dfff3b5c1777a44e89b7b0971a703667307adacd667735282603ce7fda1",
+          "ledger": 6430909,
+          "timestamp": 1798178204,
+          "slot": 2,
+          "deposit": 480000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "98e733a8bed1158b055b7159868c2e4b6eb4d5b6c918543eacfe3bf541ec106e",
+          "ledger": 6430910,
+          "timestamp": 1798178209,
+          "slot": 3,
+          "deposit": 320000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "0ccf0152a79776fdeabb2fe3a314cf78d12a425b68a78ee105869aceac40389d",
+          "ledger": 6430911,
+          "timestamp": 1798178214,
+          "slot": 4,
+          "deposit": 1000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "2a43a32fd1f939dac98c7471b4c40a04460f413d5e1fb11d845347375f325258",
+          "ledger": 6430912,
+          "timestamp": 1798178219,
+          "slot": 0,
+          "deposit": 10000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "tick",
+          "hash": "49e836c911d3ccca390ce59c41895fb742d4db5719433c886dff9746f75ce97e",
+          "ledger": 6430915,
+          "timestamp": 1798178234,
+          "period": 1,
+          "eventCount": 5,
+          "amounts": [
+            240000000,
+            129230769,
+            258461539,
+            172307692,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "82c8763468b2b117890296c18d5bf57de41bd591fd6d1c1cad6a40826ffabd5e",
+          "ledger": 6430916,
+          "timestamp": 1798178239,
+          "period": 2,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "ae01baeaedb188e0827544ac7065b2ea9bb03bb2b610cf5b0451ced6e9d5b55b",
+          "ledger": 6430918,
+          "timestamp": 1798178249,
+          "period": 3,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "faf7f28f56073d76fc9f0187fa213336e58013c1448ddf385ab0286c8aaf0fcc",
+          "ledger": 6430919,
+          "timestamp": 1798178254,
+          "period": 4,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "5d8ff9377c26c6cbef3e79666e1d91359b858f46558cfb5fa45f669333e69d0c",
+          "ledger": 6430920,
+          "timestamp": 1798178259,
+          "period": 5,
+          "eventCount": 5,
+          "amounts": [
+            60000000,
+            32307692,
+            64615385,
+            43076923,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "223e5d8499d713fcad1ac34140e06d0ba99d9864b5230cf30232fc41f87b95ee",
+          "ledger": 6430922,
+          "timestamp": 1798178269,
+          "period": 6,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "726a98384061bf08322b73b112593edc4a753e4c7c66300c9398959c6b0300e5",
+          "ledger": 6430923,
+          "timestamp": 1798178274,
+          "eventCount": 5,
+          "amounts": [
+            10000000000,
+            200000000,
+            480000000,
+            320000000,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "terms": {
+        "mode": 0,
+        "rate": 50,
+        "boost": 120,
+        "days": 7,
+        "order1": 125,
+        "order2": 125,
+        "stake": 20,
+        "a": 48,
+        "first": 0,
+        "quotes": [
+          4
+        ]
+      },
+      "commitment": "a09ac395df0c90137548b307ebf9ea8398858b1c27a426c9e8f313dc82d68534",
+      "txs": [
+        {
+          "name": "open",
+          "hash": "1e03d6c55852f7119e92d494d72f563755f4514dafd39d1b0d4a0a9010aa9c4a",
+          "ledger": 6430924,
+          "timestamp": 1798178279,
+          "eventCount": 1
+        },
+        {
+          "name": "fund",
+          "hash": "92b2d719428978c1c52301feb22a71467226df4c1967221a7acc27277de886df",
+          "ledger": 6430925,
+          "timestamp": 1798178284,
+          "slot": 1,
+          "deposit": 200000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "d0f3020e1297d54efcc320fc70de49548b8fcfc1efa021d2964c1f39b4939de8",
+          "ledger": 6430926,
+          "timestamp": 1798178289,
+          "slot": 2,
+          "deposit": 480000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "ca091c26dac6ca31dbe53b226a08112a892d853dd76a1ae4988f48517f7621bf",
+          "ledger": 6430927,
+          "timestamp": 1798178294,
+          "slot": 3,
+          "deposit": 320000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "724be940835a23436bca441786b319083ab44085ecfb6cfa6a9db542ec1de991",
+          "ledger": 6430928,
+          "timestamp": 1798178299,
+          "slot": 4,
+          "deposit": 1000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "6285e151cd7a7f20cc694febe3e9d0067dd8e0c0ed8e187c5dff1df9c6c87ff8",
+          "ledger": 6430929,
+          "timestamp": 1798178304,
+          "slot": 0,
+          "deposit": 10000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "tick",
+          "hash": "60618fe99100030e67597d05ac2b5d8f2dc38533b50dc20f8d4d382ffbae3575",
+          "ledger": 6430932,
+          "timestamp": 1798178319,
+          "period": 1,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "7262b00848aeeaec643d100ef025906a13da345f0700fd59de3f05a50f5ca076",
+          "ledger": 6430933,
+          "timestamp": 1798178324,
+          "eventCount": 3,
+          "amounts": [
+            9600000000,
+            0,
+            0,
+            0,
+            2400000000
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "terms": {
+        "mode": 0,
+        "rate": 50,
+        "boost": 120,
+        "days": 7,
+        "order1": 125,
+        "order2": 125,
+        "stake": 20,
+        "a": 48,
+        "first": 0,
+        "quotes": [
+          88,
+          44
+        ]
+      },
+      "commitment": "c0428a4f19653e94007d28a0bb98c925a5c5eee16b2757d0facc6cd8ef915558",
+      "txs": [
+        {
+          "name": "open",
+          "hash": "930b1dba09e7fafea01e097a3815dedaf71433724166ebf0a4a0f794c109ad86",
+          "ledger": 6430934,
+          "timestamp": 1798178329,
+          "eventCount": 1
+        },
+        {
+          "name": "fund",
+          "hash": "988efdbea2477422f2b4ca9339c152be9cf67d70acd4f79da29c0d8b5e112de9",
+          "ledger": 6430935,
+          "timestamp": 1798178334,
+          "slot": 1,
+          "deposit": 200000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "4c243cddf86427d4ab6d65a42f4fa42b40f71917ee3f2c2501a492e880c53f14",
+          "ledger": 6430936,
+          "timestamp": 1798178339,
+          "slot": 2,
+          "deposit": 480000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "5b9b50f960fcdf4595e3a0e9f9abd7aa8007f6212511543eeb78b8fbe3dee383",
+          "ledger": 6430937,
+          "timestamp": 1798178344,
+          "slot": 3,
+          "deposit": 320000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "0525196f7b7c9296620c7494606f37183692e92f5d6619ceae051d1621ec8cdc",
+          "ledger": 6430938,
+          "timestamp": 1798178349,
+          "slot": 4,
+          "deposit": 1000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "fund",
+          "hash": "93ceeeb82689c2c5209f3ee773895a11bc7e7e1d50c28f1b4e63cfc2251ea127",
+          "ledger": 6430939,
+          "timestamp": 1798178354,
+          "slot": 0,
+          "deposit": 10000000000,
+          "eventCount": 2
+        },
+        {
+          "name": "tick",
+          "hash": "972f502db4991c82ce22bd088df0daa8e07a19391e0fc37366c9cabc8f3c4aba",
+          "ledger": 6430942,
+          "timestamp": 1798178369,
+          "period": 1,
+          "eventCount": 5,
+          "amounts": [
+            105000000,
+            56538462,
+            113076923,
+            75384615,
+            0
+          ]
+        },
+        {
+          "name": "tick",
+          "hash": "f70522dac984ea7baccbe86e7d98cd2371a525a4a194ce3cd44c622dbc2d2a1f",
+          "ledger": 6430943,
+          "timestamp": 1798178374,
+          "period": 2,
+          "eventCount": 1,
+          "amounts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "close",
+          "hash": "935aad99db653210596116a203433581558e56021b1acabf2e079a7b8924030c",
+          "ledger": 6430944,
+          "timestamp": 1798178379,
+          "eventCount": 6,
+          "amounts": [
+            10000000000,
+            50000000,
+            120000000,
+            80000000,
+            1400000000
+          ]
+        }
+      ]
+    }
+  ],
+  "finished": true
+}

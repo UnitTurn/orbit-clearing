@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00.450 --> 00:04.850
+Would you back a strategy that lost twenty-eight of its thirty trades?
+
+00:05.100 --> 00:09.300
+In our one-day backtest, it actually made a profit.
+
+00:09.550 --> 00:13.450
+But two long shots accounted for every gain.
+
+00:13.800 --> 00:18.350
+Orbit flags that risk before anyone funds the strategy.
+
+00:20.150 --> 00:23.350
+Now let's follow a different, simulated trade.
+
+00:23.550 --> 00:28.300
+On Stellar Testnet, a smart contract locks the terms and the deposits.
+
+00:28.550 --> 00:32.299
+The treasury gets thirty percent of each payout.
+
+00:32.549 --> 00:37.850
+The rest follows the deposits, with a twenty percent weight bonus for the strategist.
+
+00:38.800 --> 00:43.300
+In week one, the strategy earns eighty test tokens.
+
+00:43.550 --> 00:48.200
+Recurring mode pays out half, leaving forty in the vault.
+
+00:48.450 --> 00:52.550
+The price stays flat. Half of forty is twenty.
+
+00:52.850 --> 00:57.050
+Switch to new highs, and the second payout is zero.
+
+00:58.250 --> 01:01.900
+What if the market jumps past the stop price?
+
+01:02.450 --> 01:07.400
+Here, a thousand tokens drop to eight hundred and sixty.
+
+01:07.700 --> 01:11.450
+The entire collateral deposit covers a hundred.
+
+01:11.800 --> 01:16.200
+The treasury gets nine sixty back and absorbs the remaining forty.
+
+01:17.150 --> 01:21.000
+Select a transfer to see its receipt on Stellar.
+
+01:21.850 --> 01:25.900
+Four accounts received the first payout in one transaction.
+
+01:26.250 --> 01:30.900
+You can replay it offline, or change the terms and run it again.
+
+01:31.250 --> 01:35.300
+A fresh test account lets you try it without connecting a wallet.
